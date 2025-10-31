@@ -1,0 +1,17 @@
+
+# 推荐的字体设置方法
+import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
+from matplotlib.font_manager import FontProperties
+
+# 方法1: 全局设置（推荐）
+plt.rcParams['font.family'] = 'Times New Roman'
+plt.rcParams['font.serif'] = ['Times New Roman']
+plt.rcParams['axes.unicode_minus'] = False
+
+# 方法2: 创建字体属性对象（备选）
+times_font = FontProperties(family='Times New Roman')
+
+# 在设置标题和标签时使用:
+# ax.set_title('标题', fontproperties=times_font)
+# ax.set_xlabel('X轴标签', fontproperties=times_font)

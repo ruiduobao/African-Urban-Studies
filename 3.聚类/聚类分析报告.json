@@ -1,0 +1,84 @@
+{
+  "summary": {
+    "total_cities": 12215,
+    "features_used": [
+      "时间集中度(基尼系数)",
+      "空间分离度",
+      "最大斑块比例",
+      "斑块密度(对数)",
+      "总扩张量(对数)",
+      "最大年度扩张量(对数)",
+      "扩张年数",
+      "斑块数量(对数)",
+      "LEI主导扩张类型",
+      "LEI扩张类型多样性",
+      "LEI扩张模式稳定性",
+      "LEI主导类型占比",
+      "Lei Edge Expansion Dominant Ratio",
+      "Lei Infilling Dominant Ratio",
+      "Lei Outlying Dominant Ratio",
+      "LEI模式转换次数",
+      "LEI数据时期数",
+      "LEI城市成熟度趋势",
+      "LEI边缘扩张趋势",
+      "LEI填充扩张趋势",
+      "LEI早晚期模式一致性",
+      "不透水面比例",
+      "不透水面面积(对数)",
+      "扩张效率(对数)",
+      "时空复合指数",
+      "空间紧凑度指数"
+    ],
+    "clustering_methods": [
+      "最优_kmeans",
+      "DBSCAN",
+      "层次聚类"
+    ]
+  },
+  "cluster_analysis": {
+    "最优_kmeans": {
+      "n_clusters": 3,
+      "n_noise": 0,
+      "cluster_sizes": {
+        "聚类_3": 4847,
+        "聚类_1": 2867,
+        "聚类_2": 4501
+      },
+      "cluster_characteristics": {
+        "聚类_3": {},
+        "聚类_1": {},
+        "聚类_2": {}
+      }
+    },
+    "DBSCAN": {
+      "n_clusters": 4,
+      "n_noise": 212,
+      "cluster_sizes": {
+        "聚类_3": 11672,
+        "聚类_1": 127,
+        "聚类_2": 91,
+        "聚类_3": 113
+      },
+      "cluster_characteristics": {
+        "聚类_3": {},
+        "聚类_1": {},
+        "聚类_2": {},
+        "聚类_4": {}
+      }
+    },
+    "层次聚类": {
+      "n_clusters": 3,
+      "n_noise": 0,
+      "cluster_sizes": {
+        "聚类_3": 2792,
+        "聚类_1": 3408,
+        "聚类_2": 6015
+      },
+      "cluster_characteristics": {
+        "聚类_3": {},
+        "聚类_1": {},
+        "聚类_2": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+PAPER FIGURES SUMMARY
+==================================================
+
+Figure 1: Temporal Trends of Urban Expansion in Africa
+File: Figure_1_Temporal_Trends.png
+------------------------------
+
+Figure 2: Urban Development Type Classification Results
+File: Figure_2_Clustering_Results.png
+------------------------------
+
+Figure 3: Driving Forces Analysis of African Urban Expansion
+File: Figure_3_Driving_Forces.png
+------------------------------
+
+
+Generated on: 2025-07-23 01:21:14
+Total figures: 3

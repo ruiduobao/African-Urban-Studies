@@ -1,0 +1,76 @@
+% Tables for the paper
+
+\begin{table}[h]
+\centering
+\caption{Datasets used in this study}
+\label{tab:datasets}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Dataset} & \textbf{Source} & \textbf{Resolution} & \textbf{Period} & \textbf{Variables} & \textbf{Purpose} \\
+\midrule
+GISA & Gong et al. (2020) & 30m & 1972-2024 & Impervious surface & Urban expansion \\
+Africapolis & OECD (2018) & Vector & 1950-2015 & Urban boundaries & City definition \\
+GPW v4 & CIESIN (2018) & 1km & 2000-2020 & Population density & Population driver \\
+DMSP-OLS & NOAA (2019) & 1km & 1992-2013 & Nighttime lights & Economic proxy \\
+VIIRS & NOAA (2020) & 500m & 2012-2024 & Nighttime lights & Economic proxy \\
+SRTM DEM & NASA (2000) & 30m & 2000 & Elevation & Topographic factor \\
+WorldClim & Hijmans et al. (2005) & 1km & 1970-2000 & Climate variables & Climate drivers \\
+Natural Earth & Patterson (2020) & Vector & 2020 & Administrative & Political factors \\
+Global Rivers & Lehner et al. (2008) & Vector & 2008 & River networks & Locational factor \\
+Global Roads & CIESIN (2013) & Vector & 2010 & Road networks & Accessibility \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Summary statistics of urban expansion by city typology}
+\label{tab:typology_stats}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Characteristic} & \textbf{Steady Growth} & \textbf{Rapid Expansion} & \textbf{Explosive Growth} & \textbf{p-value} \\
+\midrule
+Number of cities & 1,847 (65.2\%) & 805 (28.4\%) & 181 (6.4\%) & - \\
+Median area 2024 (km²) & 34.2 & 89.1 & 245.3 & < 0.001 \\
+Annual growth rate (\%) & 2.8 ± 1.2 & 5.1 ± 1.8 & 8.7 ± 3.4 & < 0.001 \\
+Temporal Gini coefficient & 0.34 ± 0.08 & 0.48 ± 0.12 & 0.71 ± 0.15 & < 0.001 \\
+Division Index & 0.42 ± 0.15 & 0.58 ± 0.18 & 0.73 ± 0.21 & < 0.001 \\
+Peak expansion year & 1995 ± 12 & 2003 ± 8 & 2008 ± 6 & < 0.001 \\
+Capital cities (\%) & 12.3 & 18.7 & 35.4 & < 0.001 \\
+Coastal cities (\%) & 23.1 & 31.2 & 42.0 & < 0.001 \\
+Median elevation (m) & 456 & 523 & 612 & 0.023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{LEI expansion types by city typology (\% of total expansion)}
+\label{tab:lei_types}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Expansion Type} & \textbf{Steady Growth} & \textbf{Rapid Expansion} & \textbf{Explosive Growth} & \textbf{Continental Average} \\
+\midrule
+Infilling & 45.2 ± 12.3 & 23.1 ± 8.7 & 11.2 ± 6.4 & 32.4 \\
+Edge expansion & 44.8 ± 11.7 & 61.7 ± 13.2 & 40.9 ± 15.1 & 51.2 \\
+Outlying development & 10.0 ± 5.2 & 15.2 ± 7.8 & 47.9 ± 18.3 & 16.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Regional variations in urban expansion patterns}
+\label{tab:regional}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Region} & \textbf{Cities (n)} & \textbf{Annual Growth (\%)} & \textbf{Total Area 2024 (km²)} & \textbf{Dominant Typology} & \textbf{Peak Period} \\
+\midrule
+North Africa & 423 & 2.9 ± 1.4 & 12,450 & Steady Growth (78\%) & 1985-2000 \\
+West Africa & 891 & 5.2 ± 2.1 & 28,670 & Rapid Expansion (45\%) & 2000-2015 \\
+East Africa & 756 & 4.8 ± 1.9 & 22,340 & Rapid Expansion (42\%) & 2005-2020 \\
+Central Africa & 312 & 4.1 ± 1.7 & 8,920 & Steady Growth (52\%) & 1995-2010 \\
+Southern Africa & 451 & 2.1 ± 1.1 & 13,120 & Steady Growth (71\%) & 1990-2005 \\
+\bottomrule
+\end{tabular}
+\end{table}

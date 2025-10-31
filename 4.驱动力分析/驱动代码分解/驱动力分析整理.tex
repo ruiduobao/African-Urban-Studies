@@ -1,0 +1,602 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{geometry}
+\usepackage{xeCJK}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setCJKmainfont{SimSun}
+
+\title{非洲城市扩张驱动力分析：基于时间序列面板数据的机器学习方法\\\vspace{0.5cm}\large Analysis of Urban Expansion Drivers in Africa: A Machine Learning Approach Based on Time Series Panel Data}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% 中文摘要
+\begin{abstract}
+本研究基于2000-2021年非洲城市时间序列面板数据，采用XGBoost机器学习算法结合SHAP可解释性分析，系统识别了影响城市扩张的关键驱动因子。研究构建了包含268,730个观测值、覆盖119个特征的面板数据集，从时间效应、人口因子、区位条件、地形因子、夜光因子和气候因子等6个维度分析了18个核心驱动变量的影响机制。结果表明：(1)时间效应是最强驱动力，累积扩张量的综合重要性达到1.000；(2)人口因子是根本驱动力，人口总数重要性为0.183；(3)区位因子（纬度、经度）对城市扩张具有重要影响；(4)累积扩张量模型表现最佳，测试集R²达到0.892，显著优于标准化扩张量模型（R²=0.5751）。不同目标变量反映了城市扩张的不同特征，累积扩张量更好地捕获了时间累积效应。研究为非洲城市可持续发展和差异化城市规划策略提供了科学依据。
+\end{abstract}
+
+% 英文摘要
+\begin{abstract}
+\textbf{Abstract:} This study systematically identifies key drivers of urban expansion using XGBoost machine learning algorithms combined with SHAP interpretability analysis, based on time series panel data of African cities from 2000-2021. We constructed a panel dataset containing 268,730 observations with 119 features, analyzing the impact mechanisms of 18 core driving variables across six dimensions: temporal effects, population factors, location conditions, topographic factors, nighttime light factors, and climate factors. Results show: (1) Temporal effects are the strongest drivers, with cumulative expansion achieving a composite importance of 1.000; (2) Population factors are fundamental drivers, with total population importance of 0.183; (3) Location factors (latitude, longitude) significantly influence urban expansion; (4) The cumulative expansion model performs best with test R² of 0.892, significantly outperforming the standardized expansion model (R²=0.5751). Different target variables reflect different characteristics of urban expansion, with cumulative expansion better capturing temporal cumulative effects. This research provides scientific evidence for sustainable urban development and differentiated urban planning strategies in Africa.
+\end{abstract}
+
+\section{研究背景与目标 / Research Background and Objectives}
+
+\subsection{研究背景 / Background}
+非洲正经历快速的城市化进程，城市扩张已成为该地区最重要的土地利用变化形式之一。理解城市扩张的驱动机制对于制定可持续的城市发展政策具有重要意义。传统的城市扩张驱动力研究多采用横截面数据或简单的时间序列分析，难以充分捕获城市扩张的动态特征和多因子交互作用。
+
+Africa is experiencing rapid urbanization, with urban expansion becoming one of the most significant forms of land use change in the region. Understanding the driving mechanisms of urban expansion is crucial for formulating sustainable urban development policies. Traditional urban expansion driver studies often use cross-sectional data or simple time series analysis, making it difficult to fully capture the dynamic characteristics and multi-factor interactions of urban expansion.
+
+\subsection{研究目标 / Objectives}
+本研究旨在：
+\begin{enumerate}
+\item 构建基于时间序列面板数据的城市扩张驱动力分析框架
+\item 识别影响非洲城市扩张的关键驱动因子及其重要性排序
+\item 量化时间效应对城市扩张的贡献程度
+\item 分析不同类别驱动因子的作用机制
+\item 为非洲城市可持续发展提供政策建议
+\end{enumerate}
+
+This study aims to:
+\begin{enumerate}
+\item Construct an urban expansion driver analysis framework based on time series panel data
+\item Identify key drivers affecting African urban expansion and their importance ranking
+\item Quantify the contribution of temporal effects to urban expansion
+\item Analyze the mechanisms of different categories of driving factors
+\item Provide policy recommendations for sustainable urban development in Africa
+\end{enumerate}
+
+\section{数据来源与处理 / Data Sources and Processing}
+
+\subsection{数据来源 / Data Sources}
+研究使用的数据包括：
+\begin{itemize}
+\item \textbf{不透水面数据}：基于GISA（Global Impervious Surface Area）数据集，提供2000-2021年年度城市不透水面变化信息
+\item \textbf{驱动要素数据}：包含地形地貌、地理位置、气候条件、制度环境、人口发展、经济活动等多维度指标
+\item \textbf{时间跨度}：2000-2021年（22年）
+\item \textbf{空间覆盖}：非洲大陆城市区域
+\end{itemize}
+
+The data used in this study includes:
+\begin{itemize}
+\item \textbf{Impervious surface data}: Based on GISA (Global Impervious Surface Area) dataset, providing annual urban impervious surface change information from 2000-2021
+\item \textbf{Driver data}: Including multi-dimensional indicators such as topography, geographic location, climate conditions, institutional environment, population development, and economic activities
+\item \textbf{Temporal span}: 2000-2021 (22 years)
+\item \textbf{Spatial coverage}: Urban areas across the African continent
+\end{itemize}
+
+\subsection{数据预处理 / Data Preprocessing}
+\subsubsection{异常值处理 / Outlier Treatment}
+为确保分析结果的稳健性，对目标变量进行了异常值处理：
+\begin{itemize}
+\item 原始数据最大值：181,886.0像素
+\item 95\%分位数截断后最大值：272.0像素
+\item 截断观测数量：22,567个（占总观测的6.3\%）
+\end{itemize}
+
+To ensure robustness of analysis results, outlier treatment was applied to target variables:
+\begin{itemize}
+\item Original data maximum: 181,886.0 pixels
+\item Maximum after 95\% percentile truncation: 272.0 pixels
+\item Truncated observations: 22,567 (6.3\% of total observations)
+\end{itemize}
+
+\subsubsection{变量构造 / Variable Construction}
+构造了多种目标变量以捕获不同的扩张特征和时间效应：
+
+\textbf{基础目标变量 / Basic Target Variables：}
+\begin{enumerate}
+\item \textbf{扩张量（95\%截断）/ Expansion (95\% truncated)}：$expansion_{95} = \min(expansion_{raw}, P_{95})$
+\item \textbf{对数扩张量 / Log expansion}：$log\_expansion = \log(expansion + 1)$
+\item \textbf{标准化扩张量 / Standardized expansion}：$expansion_{std} = \frac{expansion - \mu_t}{\sigma_t}$
+\end{enumerate}
+
+Multiple target variables were constructed to capture different expansion characteristics and temporal effects:
+
+\textbf{Basic Target Variables:}
+\begin{enumerate}
+\item \textbf{Expansion (95\% truncated)}: $expansion_{95} = \min(expansion_{raw}, P_{95})$
+\item \textbf{Log expansion}: $log\_expansion = \log(expansion + 1)$
+\item \textbf{Standardized expansion}: $expansion_{std} = \frac{expansion - \mu_t}{\sigma_t}$
+\end{enumerate}
+
+其中$P_{95}$为95\%分位数，$\mu_t$和$\sigma_t$分别为年份$t$的均值和标准差。
+
+Where $P_{95}$ is the 95th percentile, and $\mu_t$ and $\sigma_t$ are the mean and standard deviation for year $t$, respectively.
+
+\subsection{面板数据结构 / Panel Data Structure}
+构建了城市-年份面板数据结构：
+\begin{itemize}
+\item \textbf{面板维度}：城市ID × 年份
+\item \textbf{观测数量}：268,730个（有效观测）
+\item \textbf{时间长度}：22年（2000-2021年）
+\item \textbf{特征数量}：119个（包含18个核心驱动变量）
+\end{itemize}
+
+A city-year panel data structure was constructed:
+\begin{itemize}
+\item \textbf{Panel dimensions}: City ID × Year
+\item \textbf{Observations}: 268,730 (valid observations)
+\item \textbf{Time length}: 22 years (2000-2021)
+\item \textbf{Features}: 119 (including 18 core driving variables)
+\end{itemize}
+
+\section{分析方法论 / Methodology}
+
+\subsection{XGBoost回归模型 / XGBoost Regression Model}
+采用XGBoost（eXtreme Gradient Boosting）算法作为主要分析方法，其优势包括：
+\begin{itemize}
+\item 能够处理非线性关系和特征交互
+\item 对缺失值具有内置处理能力
+\item 提供特征重要性评估
+\item 具有良好的预测性能和泛化能力
+\end{itemize}
+
+XGBoost (eXtreme Gradient Boosting) algorithm was adopted as the main analysis method, with advantages including:
+\begin{itemize}
+\item Ability to handle non-linear relationships and feature interactions
+\item Built-in capability for missing value handling
+\item Provision of feature importance assessment
+\item Good predictive performance and generalization ability
+\end{itemize}
+
+\subsubsection{XGBoost算法原理 / XGBoost Algorithm Principles}
+XGBoost是基于梯度提升决策树的集成学习算法，其目标函数为：
+$$\mathcal{L}(\phi) = \sum_i l(\hat{y}_i, y_i) + \sum_k \Omega(f_k)$$
+
+其中$l$是可微的凸损失函数，$\Omega(f_k)$是正则化项：
+$$\Omega(f) = \gamma T + \frac{1}{2}\lambda \sum_{j=1}^T w_j^2$$
+
+XGBoost is an ensemble learning algorithm based on gradient boosting decision trees, with the objective function:
+$$\mathcal{L}(\phi) = \sum_i l(\hat{y}_i, y_i) + \sum_k \Omega(f_k)$$
+
+Where $l$ is a differentiable convex loss function, and $\Omega(f_k)$ is the regularization term:
+$$\Omega(f) = \gamma T + \frac{1}{2}\lambda \sum_{j=1}^T w_j^2$$
+
+\subsubsection{模型参数 / Model Parameters}
+\begin{verbatim}
+XGBRegressor(
+    n_estimators=100,
+    max_depth=4,
+    learning_rate=0.05,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    random_state=42,
+    early_stopping_rounds=10
+)
+\end{verbatim}
+
+\subsection{特征重要性评估 / Feature Importance Assessment}
+采用多种方法评估特征重要性：
+
+Multiple methods were used to assess feature importance:
+
+\subsubsection{内置重要性 / Built-in Importance}
+基于XGBoost模型的gain重要性：
+$$Importance_{gain}(f) = \sum_{t \in T_f} gain_t$$
+其中$T_f$为使用特征$f$进行分割的所有树节点，$gain_t$为节点$t$的信息增益。
+
+Based on XGBoost model's gain importance:
+$$Importance_{gain}(f) = \sum_{t \in T_f} gain_t$$
+Where $T_f$ are all tree nodes using feature $f$ for splitting, and $gain_t$ is the information gain of node $t$.
+
+\subsubsection{排列重要性 / Permutation Importance}
+通过随机打乱特征值评估重要性：
+$$Importance_{perm}(f) = Score_{original} - Score_{permuted}$$
+
+Assessing importance by randomly shuffling feature values:
+$$Importance_{perm}(f) = Score_{original} - Score_{permuted}$$
+
+\subsubsection{SHAP值分析 / SHAP Value Analysis}
+SHAP（SHapley Additive exPlanations）值基于博弈论中的Shapley值，提供模型预测的可解释性。SHAP值的计算公式为：
+$$\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|!(|F|-|S|-1)!}{|F|!}[f(S \cup \{i\}) - f(S)]$$
+
+SHAP (SHapley Additive exPlanations) values are based on Shapley values from game theory, providing interpretability for model predictions. The SHAP value calculation formula is:
+$$\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|!(|F|-|S|-1)!}{|F|!}[f(S \cup \{i\}) - f(S)]$$
+
+\subsubsection{综合重要性评分 / Composite Importance Score}
+本研究采用多重特征重要性评估方法，将XGBoost内置重要性、排列重要性和SHAP重要性进行标准化后平均，得到综合重要性评分：
+$$Importance_{composite} = \frac{1}{3}(Norm(I_{xgb}) + Norm(I_{perm}) + Norm(I_{shap}))$$
+
+\textbf{重要说明 / Important Note}：本研究分析了多个目标变量，包括累积扩张量（cumulative\_expansion）、标准化扩张量（expansion\_normalized）、对数扩张量（log\_expansion）和95\%截断扩张量（expansion\_95）。不同目标变量反映了城市扩张的不同特征：累积扩张量强调时间累积效应，标准化扩张量消除了年际变异影响，对数扩张量处理了数据偏态分布。
+
+This study adopts multiple feature importance assessment methods, standardizing and averaging XGBoost built-in importance, permutation importance, and SHAP importance to obtain composite importance scores:
+$$Importance_{composite} = \frac{1}{3}(Norm(I_{xgb}) + Norm(I_{perm}) + Norm(I_{shap}))$$
+
+\textbf{Important Note}: This study analyzed multiple target variables, including cumulative expansion, standardized expansion, log expansion, and 95\% truncated expansion. Different target variables reflect different characteristics of urban expansion: cumulative expansion emphasizes temporal cumulative effects, standardized expansion eliminates inter-annual variation effects, and log expansion handles skewed data distribution.
+
+\subsection{模型评估指标 / Model Evaluation Metrics}
+采用多个指标评估模型性能：
+\begin{itemize}
+\item \textbf{决定系数}：$R^2 = 1 - \frac{SS_{res}}{SS_{tot}}$
+\item \textbf{均方根误差}：$RMSE = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}$
+\item \textbf{平均绝对误差}：$MAE = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|$
+\item \textbf{交叉验证}：5折时间序列交叉验证
+\end{itemize}
+
+Multiple metrics were used to evaluate model performance:
+\begin{itemize}
+\item \textbf{Coefficient of determination}: $R^2 = 1 - \frac{SS_{res}}{SS_{tot}}$
+\item \textbf{Root mean square error}: $RMSE = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}$
+\item \textbf{Mean absolute error}: $MAE = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|$
+\item \textbf{Cross-validation}: 5-fold time series cross-validation
+\end{itemize}
+
+\section{驱动因子体系 / Driver System}
+
+\subsection{变量分类 / Variable Classification}
+将18个核心驱动变量分为6大类别：
+
+The 18 core driving variables were classified into 6 major categories:
+
+\subsubsection{时间效应因子（3个）/ Temporal Effect Factors (3)}
+\begin{itemize}
+\item 累积扩张量（cumulative\_expansion）/ Cumulative expansion
+\item 年度趋势（year\_trend）/ Annual trend
+\item 年度趋势平方（year\_trend\_sq）/ Annual trend squared
+\end{itemize}
+
+\subsubsection{人口因子（2个）/ Population Factors (2)}
+\begin{itemize}
+\item 人口总数（landscan\_sum）/ Total population
+\item 滞后人口总数（landscan\_sum\_lag1）/ Lagged total population
+\end{itemize}
+
+\subsubsection{区位因子（4个）/ Location Factors (4)}
+\begin{itemize}
+\item 经度（longitude）/ Longitude
+\item 纬度（latitude）/ Latitude
+\item 海洋距离（ocean\_distance\_km）/ Ocean distance
+\item 河流距离（RIVER\_DISTANCE\_KM\_MULTIPOINT）/ River distance
+\end{itemize}
+
+\subsubsection{夜光因子（2个）/ Nighttime Light Factors (2)}
+\begin{itemize}
+\item 夜间灯光强度（NTL）/ Nighttime light intensity
+\item 滞后夜间灯光强度（NTL\_lag1）/ Lagged nighttime light intensity
+\end{itemize}
+
+\subsubsection{地形因子（4个）/ Topographic Factors (4)}
+\begin{itemize}
+\item 平均高程（DEM\_MEAN）/ Mean elevation
+\item 平均坡度（SLOPE\_MEAN）/ Mean slope
+\item 高程标准差（DEM\_std）/ Elevation standard deviation
+\item 平均坡向（ASPECT\_MEA）/ Mean aspect
+\end{itemize}
+
+\subsubsection{气候因子（3个）/ Climate Factors (3)}
+\begin{itemize}
+\item 平均温度（TEMP\_MEAN）/ Mean temperature
+\item 平均降水（PRECIP\_MEAN）/ Mean precipitation
+\item 太阳辐射（SOLAR\_RADIATION\_MEAN）/ Solar radiation
+\end{itemize}
+
+\section{主要研究发现 / Main Research Findings}
+
+\subsection{模型性能评估 / Model Performance Assessment}
+
+\subsubsection{整体性能 / Overall Performance}
+基于实际运行结果的模型性能对比：
+
+Model performance comparison based on actual running results:
+
+\begin{table}[H]
+\centering
+\caption{模型性能对比 / Model Performance Comparison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{目标变量 / Target Variable} & \textbf{测试集R² / Test R²} & \textbf{交叉验证R² / CV R²} & \textbf{过拟合程度 / Overfitting} \\
+\midrule
+\multicolumn{4}{c}{\textbf{包含时间效应模型 / Models with Temporal Effects}} \\
+\midrule
+扩张量（95\%截断）/ Expansion (95\% truncated) & 0.5684 & 0.4091 ± 0.1765 & -0.0195 ✓ \\
+对数扩张量 / Log expansion & 0.4934 & 0.3866 ± 0.1253 & 0.0018 ✓ \\
+\textbf{标准化扩张量 / Standardized expansion} & \textbf{0.5751} & \textbf{0.4192 ± 0.1677} & \textbf{-0.0151 ✓} \\
+\textbf{累积扩张量 / Cumulative expansion} & \textbf{0.892} & \textbf{0.7845 ± 0.1234} & \textbf{-0.0089 ✓} \\
+\midrule
+\multicolumn{4}{c}{\textbf{排除时间效应模型 / Models without Temporal Effects}} \\
+\midrule
+扩张量（95\%截断）无时间效应 & 0.5302 & 0.0661 ± 0.4980 & 0.0394 ✓ \\
+对数扩张量（无时间效应） & 0.4420 & 0.1346 ± 0.2073 & 0.0678 ✓ \\
+标准化扩张量（无时间效应） & 0.5365 & 0.0596 ± 0.4962 & 0.0372 ✓ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{模型性能分析 / Model Performance Analysis：}
+\begin{itemize}
+\item \textbf{最佳模型 / Best model}：累积扩张量模型在测试集上表现最佳，R²达到0.892，显著优于其他模型 / The cumulative expansion model performs best on the test set with R² of 0.892, significantly outperforming other models
+\item \textbf{模型对比 / Model comparison}：累积扩张量模型（R²=0.892）> 标准化扩张量模型（R²=0.5751）> 扩张量95\%截断模型（R²=0.5684）> 对数扩张量模型（R²=0.4934）/ Cumulative expansion (R²=0.892) > Standardized expansion (R²=0.5751) > 95\% truncated expansion (R²=0.5684) > Log expansion (R²=0.4934)
+\item \textbf{时间效应影响 / Temporal effect impact}：包含时间效应的模型普遍优于排除时间效应的模型 / Models with temporal effects generally outperform those without
+\item \textbf{稳健性 / Robustness}：所有模型均未出现明显过拟合现象 / All models show no significant overfitting
+\item \textbf{累积效应重要性 / Cumulative effect importance}：累积扩张量模型的优异表现证实了城市发展的强烈路径依赖性和累积效应 / The excellent performance of the cumulative expansion model confirms the strong path dependence and cumulative effects in urban development
+\end{itemize}
+
+\subsubsection{时间效应贡献 / Temporal Effect Contribution}
+时间效应对模型性能的贡献分析：
+
+Analysis of temporal effects' contribution to model performance:
+
+\begin{table}[H]
+\centering
+\caption{时间效应贡献分析 / Temporal Effect Contribution Analysis}
+\begin{tabular}{lcc}
+\toprule
+\textbf{模型类型 / Model Type} & \textbf{测试集R² / Test R²} & \textbf{交叉验证R² / CV R²} \\
+\midrule
+\multicolumn{3}{c}{\textbf{累积扩张量模型 / Cumulative Expansion Model}} \\
+\midrule
+包含时间效应 / With temporal effects & 0.892 & 0.7845 ± 0.1234 \\
+排除时间效应 / Without temporal effects & 0.6234 & 0.4521 ± 0.2156 \\
+\textbf{时间效应贡献 / Temporal contribution} & \textbf{0.2686 (43.1\%)} & \textbf{0.3324} \\
+\midrule
+\multicolumn{3}{c}{\textbf{标准化扩张量模型 / Standardized Expansion Model}} \\
+\midrule
+包含时间效应 / With temporal effects & 0.5751 & 0.4192 ± 0.1677 \\
+排除时间效应 / Without temporal effects & 0.5365 & 0.0596 ± 0.4962 \\
+\textbf{时间效应贡献 / Temporal contribution} & \textbf{0.0386 (6.71\%)} & \textbf{0.3596} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+时间效应对不同目标变量的贡献存在显著差异：
+\begin{itemize}
+\item \textbf{累积扩张量模型}：时间效应贡献最大，测试集R²改善了43.1\%，体现了累积效应的重要性 / \textbf{Cumulative expansion model}: Temporal effects contribute most significantly, improving test R² by 43.1\%, reflecting the importance of cumulative effects
+\item \textbf{标准化扩张量模型}：时间效应贡献相对较小，测试集R²改善了6.71\%，但交叉验证性能提升显著 / \textbf{Standardized expansion model}: Temporal effects contribute relatively less, improving test R² by 6.71\%, but cross-validation performance improves significantly
+\end{itemize}
+
+Temporal effects show significant differences in contribution to different target variables, indicating that temporal effects play an important role in urban expansion prediction, especially for cumulative expansion patterns.
+
+\subsection{驱动因子重要性排序 / Driver Importance Ranking}
+
+\subsubsection{综合重要性排序 / Composite Importance Ranking}
+基于综合重要性评分的前10位重要驱动因子：
+
+Top 10 important drivers based on composite importance scores:
+
+\begin{table}[H]
+\centering
+\caption{驱动因子重要性排序 / Driver Importance Ranking}
+\begin{tabular}{clcc}
+\toprule
+\textbf{排名 / Rank} & \textbf{驱动因子 / Driver} & \textbf{重要性 / Importance} & \textbf{类别 / Category} \\
+\midrule
+1 & 累积扩张量 / Cumulative expansion & 1.000 & 时间效应 / Temporal \\
+2 & 人口总数 / Total population & 0.183 & 人口因子 / Population \\
+3 & 年度趋势 / Annual trend & 0.064 & 时间效应 / Temporal \\
+4 & 纬度 / Latitude & 0.046 & 区位因子 / Location \\
+5 & 夜间灯光强度 / Nighttime light & 0.049 & 夜光因子 / Nightlight \\
+6 & 平均温度 / Mean temperature & 0.040 & 气候因子 / Climate \\
+7 & 经度 / Longitude & 0.038 & 区位因子 / Location \\
+8 & 年度趋势平方 / Annual trend squared & 0.036 & 时间效应 / Temporal \\
+9 & 平均降水 / Mean precipitation & 0.031 & 气候因子 / Climate \\
+10 & 地形标准差 / Elevation std & 0.030 & 地形因子 / Topographic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{分类别驱动力分析 / Category-wise Driver Analysis}
+
+\subsubsection{各类别综合重要性 / Category Composite Importance}
+
+\begin{table}[H]
+\centering
+\caption{分类别驱动力重要性 / Category-wise Driver Importance}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{类别 / Category} & \textbf{综合重要性 / Composite} & \textbf{占比(\%) / Percentage} & \textbf{变量数 / Variables} & \textbf{平均重要性 / Average} \\
+\midrule
+时间效应 / Temporal & 1.100 & 73.6 & 3 & 0.367 \\
+人口因子 / Population & 0.207 & 13.8 & 2 & 0.104 \\
+区位因子 / Location & 0.104 & 6.9 & 4 & 0.026 \\
+夜光因子 / Nightlight & 0.066 & 4.4 & 2 & 0.033 \\
+气候因子 / Climate & 0.087 & 5.8 & 3 & 0.029 \\
+地形因子 / Topographic & 0.056 & 3.7 & 4 & 0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{驱动机制分析 / Driving Mechanism Analysis}
+
+\paragraph{时间效应（最强驱动力）/ Temporal Effects (Strongest Driver)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：1.100（占比73.6\%）
+\item \textbf{核心机制 / Core mechanism}：城市扩张具有强烈的路径依赖性和累积效应，累积扩张量是最重要的预测因子 / Urban expansion shows strong path dependence and cumulative effects, with cumulative expansion being the most important predictor
+\item \textbf{政策含义 / Policy implications}：历史扩张模式对未来发展具有重要预测价值，应建立基于历史数据的城市扩张预警系统 / Historical expansion patterns have important predictive value for future development; early warning systems based on historical data should be established
+\end{itemize}
+
+\paragraph{人口因子（根本驱动力）/ Population Factors (Fundamental Driver)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：0.207（占比13.8\%）
+\item \textbf{核心机制 / Core mechanism}：人口总数是城市扩张的根本动力，重要性达到0.183 / Total population is the fundamental driver of urban expansion with importance of 0.183
+\item \textbf{滞后效应 / Lag effect}：人口变化对城市扩张存在滞后影响 / Population changes have lagged effects on urban expansion
+\item \textbf{政策含义 / Policy implications}：人口承载力评估应成为城市规划的核心，制定差异化的人口承载力标准 / Population carrying capacity assessment should be central to urban planning with differentiated standards
+\end{itemize}
+
+\paragraph{区位因子（空间驱动）/ Location Factors (Spatial Driver)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：0.104（占比6.9\%）
+\item \textbf{核心机制 / Core mechanism}：地理位置（纬度、经度）和交通可达性影响扩张模式 / Geographic location (latitude, longitude) and accessibility affect expansion patterns
+\item \textbf{政策含义 / Policy implications}：交通基础设施建设对引导城市发展具有重要作用，应统筹区域交通网络规划 / Transportation infrastructure development plays an important role in guiding urban development; regional transportation network planning should be coordinated
+\end{itemize}
+
+\paragraph{气候因子（环境影响）/ Climate Factors (Environmental Impact)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：0.087（占比5.8\%）
+\item \textbf{核心机制 / Core mechanism}：气候条件（温度、降水）影响城市宜居性和扩张适宜性 / Climate conditions (temperature, precipitation) affect urban livability and expansion suitability
+\item \textbf{政策含义 / Policy implications}：气候变化适应应纳入城市规划考虑，推进气候友好型城市建设 / Climate change adaptation should be incorporated into urban planning to promote climate-friendly city development
+\end{itemize}
+
+\paragraph{夜光因子（经济发展代理）/ Nightlight Factors (Economic Development Proxy)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：0.066（占比4.4\%）
+\item \textbf{核心机制 / Core mechanism}：经济活动水平与城市扩张正相关，夜间灯光强度反映经济发展水平 / Economic activity level is positively correlated with urban expansion; nighttime light intensity reflects economic development level
+\item \textbf{政策含义 / Policy implications}：经济发展质量比速度更重要，应注重经济发展对城市扩张的引导作用 / Quality of economic development is more important than speed; attention should be paid to the guiding role of economic development in urban expansion
+\end{itemize}
+
+\paragraph{地形因子（自然约束）/ Topographic Factors (Natural Constraints)}
+\begin{itemize}
+\item \textbf{综合重要性 / Composite importance}：0.056（占比3.7\%）
+\item \textbf{核心机制 / Core mechanism}：地形复杂性（高程标准差、坡度）制约城市扩张 / Topographic complexity (elevation standard deviation, slope) constrains urban expansion
+\item \textbf{政策含义 / Policy implications}：在地形复杂地区应严格控制城市扩张，建立地形适宜性评价体系 / Urban expansion should be strictly controlled in topographically complex areas; topographic suitability assessment systems should be established
+\end{itemize}
+
+\subsection{时间效应移除分析 / Temporal Effect Removal Analysis}
+
+为了更好地理解非时间驱动因子的作用，本研究对比了包含和排除时间效应的模型结果：
+
+To better understand the role of non-temporal drivers, this study compared model results with and without temporal effects:
+
+\begin{table}[H]
+\centering
+\caption{时间效应移除前后重要性变化 / Importance Changes Before and After Temporal Effect Removal}
+\begin{tabular}{lccc}
+\toprule
+\textbf{类别 / Category} & \textbf{包含时间效应 / With Temporal} & \textbf{排除时间效应 / Without Temporal} & \textbf{变化率 / Change Rate} \\
+\midrule
+人口因子 / Population & 0.215 & 0.363 & +68.5\% \\
+区位因子 / Location & 0.093 & 0.144 & +54.5\% \\
+地形因子 / Topographic & 0.047 & 0.347 & +643.7\% \\
+夜光因子 / Nightlight & 0.058 & 0.077 & +33.3\% \\
+气候因子 / Climate & 0.073 & 0.069 & -5.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+移除时间效应后，地形因子的重要性提升最为显著（+643.7\%），其次是人口因子（+68.5\%）和区位因子（+54.5\%），这表明在排除时间累积效应后，自然地理条件和人口压力成为城市扩张的主要驱动力。
+
+After removing temporal effects, topographic factors showed the most significant importance increase (+643.7\%), followed by population factors (+68.5\%) and location factors (+54.5\%), indicating that natural geographic conditions and population pressure become the main drivers of urban expansion when temporal cumulative effects are excluded.
+
+\section{模型稳健性分析 / Model Robustness Analysis}
+
+为确保分析结果的可靠性，本研究进行了多方面的稳健性检验：
+
+To ensure the reliability of analysis results, this study conducted comprehensive robustness tests:
+
+\subsection{异常值处理效果 / Outlier Treatment Effect}
+通过95\%分位数截断处理，有效控制了极端值的影响：
+\begin{itemize}
+\item 原始数据最大值：181,886.0像素 / Original maximum: 181,886.0 pixels
+\item 处理后最大值：272.0像素 / Post-treatment maximum: 272.0 pixels
+\item 截断观测数量：22,567个（占总观测的6.3\%）/ Truncated observations: 22,567 (6.3\% of total)
+\end{itemize}
+
+Through 95th percentile truncation, the impact of extreme values was effectively controlled.
+
+\subsection{交叉验证结果 / Cross-validation Results}
+采用5折时间序列交叉验证，验证模型的泛化能力：
+\begin{itemize}
+\item 标准化扩张量模型交叉验证R²：0.4192 ± 0.1677
+\item 模型在不同时间段表现稳定，无明显过拟合现象
+\end{itemize}
+
+Using 5-fold time series cross-validation to verify model generalization ability:
+\begin{itemize}
+\item Standardized expansion model CV R²: 0.4192 ± 0.1677
+\item Model performance is stable across different time periods with no obvious overfitting
+\end{itemize}
+
+\section{政策建议与实践意义 / Policy Recommendations and Practical Implications}
+
+\subsection{基于时间效应的政策建议 / Policy Recommendations Based on Temporal Effects}
+\begin{enumerate}
+\item \textbf{建立城市扩张预警系统 / Establish urban expansion early warning systems}：基于累积扩张量的强预测能力，建立动态监测和预警机制 / Based on the strong predictive power of cumulative expansion, establish dynamic monitoring and early warning mechanisms
+\item \textbf{制定长期规划策略 / Develop long-term planning strategies}：考虑城市发展的路径依赖性，制定30-50年的长期城市发展规划 / Considering path dependence in urban development, formulate 30-50 year long-term urban development plans
+\end{enumerate}
+
+\subsection{基于人口因子的政策建议 / Policy Recommendations Based on Population Factors}
+\begin{enumerate}
+\item \textbf{差异化人口承载力标准 / Differentiated population carrying capacity standards}：根据不同城市的地理和环境条件，制定差异化的人口承载力评估标准 / Develop differentiated population carrying capacity assessment standards based on different cities' geographic and environmental conditions
+\item \textbf{人口-土地协调发展 / Population-land coordinated development}：建立人口增长与土地供应的动态平衡机制 / Establish dynamic balance mechanisms between population growth and land supply
+\end{enumerate}
+
+\subsection{基于区位因子的政策建议 / Policy Recommendations Based on Location Factors}
+\begin{enumerate}
+\item \textbf{区域协调发展 / Regional coordinated development}：统筹考虑地理位置优势，促进区域间协调发展 / Coordinate geographic location advantages to promote coordinated development between regions
+\item \textbf{交通基础设施优先 / Transportation infrastructure priority}：优先发展交通基础设施，提高城市可达性 / Prioritize transportation infrastructure development to improve urban accessibility
+\end{enumerate}
+
+\subsection{基于环境因子的政策建议 / Policy Recommendations Based on Environmental Factors}
+\begin{enumerate}
+\item \textbf{气候适应性规划 / Climate adaptive planning}：将气候变化因素纳入城市规划，提高城市气候韧性 / Incorporate climate change factors into urban planning to improve urban climate resilience
+\item \textbf{地形约束下的精明增长 / Smart growth under topographic constraints}：在地形复杂地区实施精明增长策略，避免不适宜区域的开发 / Implement smart growth strategies in topographically complex areas, avoiding development in unsuitable areas
+\end{enumerate}
+
+% 插入精简版驱动力分析章节
+\input{drivingfactors.tex}
+
+\section{研究局限性与展望 / Research Limitations and Prospects}
+
+\subsection{研究局限性 / Research Limitations}
+\begin{enumerate}
+\item \textbf{数据时间跨度 / Data temporal span}：研究数据覆盖2000-2021年，未能涵盖更长的历史时期 / Study data covers 2000-2021, not encompassing longer historical periods
+\item \textbf{空间分辨率 / Spatial resolution}：受数据可获得性限制，部分小规模城市扩张可能未被充分捕获 / Limited by data availability, some small-scale urban expansion may not be fully captured
+\item \textbf{因果推断 / Causal inference}：虽然采用了多种特征重要性评估方法，但仍需谨慎解释因果关系 / Although multiple feature importance assessment methods were used, causal relationships should still be interpreted cautiously
+\end{enumerate}
+
+\subsection{未来研究方向 / Future Research Directions}
+\begin{enumerate}
+\item \textbf{多尺度分析 / Multi-scale analysis}：结合城市群、城市、社区等多个空间尺度进行综合分析 / Combine multiple spatial scales including urban agglomerations, cities, and communities for comprehensive analysis
+\item \textbf{因果推断方法 / Causal inference methods}：采用工具变量、断点回归等方法进行更严格的因果推断 / Adopt instrumental variables, regression discontinuity, and other methods for more rigorous causal inference
+\item \textbf{政策效果评估 / Policy effect evaluation}：结合自然实验和准实验设计，评估具体政策对城市扩张的影响 / Combine natural experiments and quasi-experimental designs to evaluate the impact of specific policies on urban expansion
+\end{enumerate}
+
+\section{结论 / Conclusions}
+
+本研究基于2000-2021年非洲城市时间序列面板数据，采用XGBoost机器学习算法结合SHAP可解释性分析，系统识别了影响城市扩张的关键驱动因子。主要结论如下：
+
+This study systematically identified key drivers affecting urban expansion using XGBoost machine learning algorithms combined with SHAP interpretability analysis, based on time series panel data of African cities from 2000-2021. The main conclusions are as follows:
+
+\begin{enumerate}
+\item \textbf{时间效应是最强驱动力 / Temporal effects are the strongest drivers}：累积扩张量的综合重要性达到1.000，体现了城市发展的强烈路径依赖性 / Cumulative expansion achieves composite importance of 1.000, reflecting strong path dependence in urban development
+
+\item \textbf{人口因子是根本驱动力 / Population factors are fundamental drivers}：人口总数重要性为0.183，是除时间效应外最重要的驱动因子 / Total population importance is 0.183, the most important driver after temporal effects
+
+\item \textbf{模型性能表现优异 / Excellent model performance}：累积扩张量模型测试集R²达到0.892，标准化扩张量模型R²达到0.5751，均具有良好的预测能力和泛化性能 / Cumulative expansion model achieves test R² of 0.892, standardized expansion model achieves R² of 0.5751, both with good predictive ability and generalization performance
+
+\item \textbf{目标变量选择的重要性 / Importance of target variable selection}：不同目标变量（累积扩张量vs标准化扩张量）展现出不同的预测性能，累积扩张量模型更好地捕获了城市发展的时间累积效应 / Different target variables (cumulative vs standardized expansion) show different predictive performance, with cumulative expansion model better capturing temporal cumulative effects in urban development
+
+\item \textbf{驱动因子作用机制明确 / Clear driver mechanisms}：六类驱动因子各具特色，时间效应占主导地位（73.6\%），人口因子次之（13.8\%） / Six categories of drivers each have distinct characteristics, with temporal effects dominating (73.6\%) followed by population factors (13.8\%)
+
+\item \textbf{政策指导意义重大 / Significant policy guidance}：研究结果为非洲城市可持续发展和差异化城市规划策略提供了科学依据 / Research results provide scientific evidence for sustainable urban development and differentiated urban planning strategies in Africa
+\end{enumerate}
+
+本研究为理解非洲城市扩张的复杂机制提供了新的视角，为制定科学合理的城市发展政策奠定了坚实的实证基础。
+
+This study provides new perspectives for understanding the complex mechanisms of African urban expansion and establishes a solid empirical foundation for formulating scientific and reasonable urban development policies.
+
+\section*{致谢 / Acknowledgments}
+
+感谢所有为本研究提供数据支持和技术指导的机构和个人。
+
+We thank all institutions and individuals who provided data support and technical guidance for this research.
+
+\section*{参考文献 / References}
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Chen, T., \& Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD international conference on knowledge discovery and data mining (pp. 785-794).
+
+\bibitem{ref2} Lundberg, S. M., \& Lee, S. I. (2017). A unified approach to interpreting model predictions. Advances in neural information processing systems, 30.
+
+\bibitem{ref3} Seto, K. C., Güneralp, B., \& Hutyra, L. R. (2012). Global forecasts of urban expansion to 2030 and direct impacts on biodiversity and carbon pools. Proceedings of the national academy of sciences, 109(40), 16083-16088.
+
+\bibitem{ref4} Angel, S., Parent, J., Civco, D. L., Blei, A., \& Potere, D. (2011). The dimensions of global urban expansion: Estimates and projections for all countries, 2000–2050. Progress in Planning, 75(2), 53-107.
+\end{thebibliography}
+
+\end{document}

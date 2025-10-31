@@ -1,0 +1,898 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+1972-2024年非洲城市扩张类型和驱动力分析
+
+\section{引言 (Introduction)}\label{ux5f15ux8a00-introduction}
+
+四段：
+
+围绕主题、意义、重要性；
+
+然后紧扣主题的文献整理（从全球过渡到非洲，主题是做城市扩张类型。是否方法上有弊端、或者没有考虑到的内容）；
+
+引出不足；
+
+本研究用了到的数据、方法以及做的研究内容。
+
+\section{研究区域与数据 (Study Area and
+Data)}\label{ux7814ux7a76ux533aux57dfux4e0eux6570ux636e-study-area-and-data}
+
+\subsection{\texorpdfstring{ Study area}{ Study area}}\label{study-area}
+
+添加非洲区域的基本信息（气温降水地形等常规描述）以及城市发展信息。
+
+\includegraphics[width=5.01042in,height=5.01042in]{media/image1.jpeg}
+
+Figure Africa impervious surface distribution in 2024
+
+\subsection{\texorpdfstring{ Data}{ Data}}\label{data}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2501}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2501}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2501}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2498}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+数据类别
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+具体数据集名称 (示例)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+时间覆盖范围
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+空间分辨率
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+城市范围 & Africapolis 2020, GUB 2020 (合并处理) & Africapolis:1950-2050
+
+GUB:1990-2020 & 矢量 \\
+不透水面 & GAIA (Global Artificial Impervious Areas) & 1985-2024 &
+30m \\
+夜间灯光(NTL) & harmonized global nighttime
+
+light dataset (Xuecao Li,et al 2020) & 1992-2020 & 1km \\
+人口 & WorldPop, LandScan, Africapolis (属性数据), 国家统计数据 &
+2000-2023 & 1km \\
+气候 & ERA5\_LAND & 1985-2024 & 11km \\
+地形 & NASA DEM & N/A & 30m \\
+距离主要的河流距离 & HydroRIVERS水系 & 静态数据 & \\
+距离海洋距离 & GADM & 静态数据 & \\
+国家 & GADM & 静态数据 & \\
+\end{longtable}
+
+\subsubsection{\texorpdfstring{
+GISA不透水面数据（1972-2024年）}{ GISA不透水面数据（1972-2024年）}}\label{gisaux4e0dux900fux6c34ux9762ux6570ux636e1972-2024ux5e74}
+
+GISA 不透水面数据（Global Impervious Surface
+Area）是全球范围内以30米分辨率映射的不透水表面数据集，覆盖1972年至2021年。
+
+\subsubsection{\texorpdfstring{
+城市边界数据}{ 城市边界数据}}\label{ux57ceux5e02ux8fb9ux754cux6570ux636e}
+
+本研究合并了两个权威的城市边界数据集：Africapolis
+2020和全球城市边界数据集（GUB 2020）。
+
+\subsubsection{驱动因素数据集（地形、气候、人口、经济、路网等）}\label{ux9a71ux52a8ux56e0ux7d20ux6570ux636eux96c6ux5730ux5f62ux6c14ux5019ux4ebaux53e3ux7ecfux6d4eux8defux7f51ux7b49}
+
+构建了包含92个变量的多维驱动因子体系，涵盖地形（DEM）、位置（海洋距离、河流距离、经纬度）、气候（温度、太阳辐射、降水）、人口（landscan）、经济（夜光数据）和政治六大类别。
+
+\paragraph{主要河流}\label{ux4e3bux8981ux6cb3ux6d41}
+
+HydroRIVERS数据。
+
+流量等级ORD\_FLOW ≤ 4: 流量≥1,000 m³/s，代表真正的大河
+
+补充：干旱区河流，可能流量不大但等级高；
+
+补充：流域面积较大的河流。
+
+\includegraphics[width=3.58557in,height=3.49012in]{media/image2.png}
+
+\paragraph{人口}\label{ux4ebaux53e3}
+
+Landscan
+
+\paragraph{气象}\label{ux6c14ux8c61}
+
+ERA5-Land再分析数据提供11km分辨率的气象要素，包括气温、降水和太阳辐射。
+
+\paragraph{到水系和海洋距离}\label{ux5230ux6c34ux7cfbux548cux6d77ux6d0bux8dddux79bb}
+
+根据城市面积生成数量不同的随机点，获取最短距离。
+
+\subsection{数据预处理流程简述}\label{ux6570ux636eux9884ux5904ux7406ux6d41ux7a0bux7b80ux8ff0}
+
+\subsubsection{城市的合并}\label{ux57ceux5e02ux7684ux5408ux5e76}
+
+将Africapolis 2020和 GUB 2020进行合并，合并规则：
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  以Africapolis 2020的矢量为基础；
+\item
+  GUB数据没有和Africapolis交集，则保留
+\item
+  GUB数据Africapolis交集，且该GUB只和一个Africapolis要素交集，则合并要素。
+\end{enumerate}
+
+\subsubsection{气象数据}\label{ux6c14ux8c61ux6570ux636e}
+
+考虑到空间分辨率相对较粗，采用随机点采样方法提取城市边界内的均值，计算每个城市在1985-2024年的多年平均值。
+
+\subsubsection{海洋距离、河流距离}\label{ux6d77ux6d0bux8dddux79bbux6cb3ux6d41ux8dddux79bb}
+
+根据城市面积生成不同数量的随机点，然后保留距离最小值。
+
+\section{方法 (Methods)}\label{ux65b9ux6cd5-methods}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.25262in,height=3.65243in]{media/image3.png}
+\caption{图 1 研究流程图}
+\end{figure}
+
+\subsection{城市发展模式分析}\label{ux57ceux5e02ux53d1ux5c55ux6a21ux5f0fux5206ux6790}
+
+\subsubsection{指标}\label{ux6307ux6807}
+
+\paragraph{``景观扩张指数（LEI）}\label{ux666fux89c2ux6269ux5f20ux6307ux6570lei}
+
+其精确计算公式：LEI = 100 * (Ao / (Ao + Av))。
+
+缓冲区面积同刘小平的论文保持一致，也设置为30米。
+
+分填充式（LEI \textgreater{} 50）、边缘扩张式（0 \textless{} LEI
+\textless= 50）和飞地式（LEI = 0）扩张。
+
+\includegraphics[width=6in,height=4.06458in]{media/image4.png}
+
+\paragraph{扩张速率与强度}\label{ux6269ux5f20ux901fux7387ux4e0eux5f3aux5ea6}
+
+\includegraphics[width=6in,height=1.51806in]{media/image5.png}
+
+对四个指标进行聚类分析：\textbf{基尼系数、像素个数、扩张拐点年份、景观指数聚集度。}
+
+规模 total\_dev: 解答了``城市有多大？''的问题。
+
+过程- gini\_coefficient:
+解答了扩张在某个短暂时期爆发式增长，还是平稳增长。
+
+时序 peak\_year: 解答了``最大扩张何时发生？''的问题。
+
+形态- division\_index: 解答了``扩张后形态如何？''的问题。
+
+\textbf{像素个数}（评估城市大小，对应城市规模的面积）、
+
+\textbf{Temporal Concentration Index of Urban Expansion}
+
+\textbf{过程维度（gini\_coefficient）：}回答"扩张是爆发式还是渐进式？"采用基尼系数量化城市扩张的时间集中度。基尼系数公式为：
+
+\[G = \frac{\sum_{i = 1}^{n}{\sum_{j = 1}^{n}\left| y_{i} - y_{j} \right|}}{2n^{2}\bar{y}}\]
+
+其中\(y_{i}\)为第\(i\)年的扩张面积，\(n\)为年份数，\(\bar{y}\)为年平均扩张面积。基尼系数接近1表示扩张高度集中于某些年份（爆发式增长），接近0表示扩张均匀分布（平稳增长）。
+
+基尼系数是根据洛伦茨曲线，即越接近于1，则城市的不透水面增长越集中；接近于0，则城市增长随时间比较分散。
+
+\textbf{时序维度（peak\_year）：}回答"最大扩张何时发生？"通过识别5年滑动窗口内不透水面增长率的峰值年份，确定城市快速扩张的时间节点。计算方法为：
+
+\[\text{peak\_year} = arg\max_{t}\left( \frac{\text{Area}_{t + 5} - \text{Area}_{t}}{\text{Area}_{t}} \right)\]
+
+\textbf{聚集指数}表形态用景观指数分离度指数（Division Index）
+
+\[\mathbf{DIVISION} = \mathbf{1 -}\]
+
+\textbf{DIVISION = 1 - Σ(ai/A)²}
+
+ai= 第i个不透水面斑块的面积（像元数量），A =
+总不透水面面积（所有不透水面像元总数）。值在0-1之间，越靠近于0，表示城市内部的不透水面的聚集度越高，
+
+使用2024年每个城市的不透水面的景观格局计算分离度指数。
+
+\subsubsection{聚类方法}\label{ux805aux7c7bux65b9ux6cd5}
+
+为避免单一聚类算法的局限性，本研究设计了K-means、层次聚类和DBSCAN三种算法的交叉验证框架，从不同角度识别城市发展模式：
+
+\paragraph{K-means聚类}\label{k-meansux805aux7c7b}
+
+用于识别城市发展的"原型模式"。采用肘部法则和轮廓系数确定最优聚类数量，通过最小化类内平方和进行聚类：
+
+\[\arg\min_{S}\sum_{i = 1}^{k}{\sum_{x \in S_{i}}^{} \parallel}x - \mu_{i} \parallel^{2}\]
+
+\paragraph{层次聚类}\label{ux5c42ux6b21ux805aux7c7b}
+
+采用Ward连接方法，通过构建聚类树状图验证类别间的层级关系和边界模糊性。计算与K-means结果的调整兰德指数（ARI）评估一致性：
+
+\[ARI = \frac{RI - E\lbrack RI\rbrack}{\max(RI) - E\lbrack RI\rbrack}\]
+
+\paragraph{调整兰德指数（ARI）}\label{ux8c03ux6574ux5170ux5fb7ux6307ux6570ari}
+
+调整兰德指数 (Adjusted Rand Index, ARI)
+用于衡量两种不同聚类结果（例如K-Means和层次聚类）的相似性。它对随机分组的可能性进行了校正，取值范围通常在-1到1之间。ARI为1表示两次聚类结果完全相同，接近0表示结果是随机的。其计算公式如下：
+
+\[\text{ARI} = \frac{\sum_{i,j}^{}\binom{n_{ij}}{2} - \left\lbrack \sum_{i}^{}\binom{a_{i}}{2}\sum_{j}^{}\binom{b_{j}}{2} \right\rbrack/\binom{N}{2}}{\frac{1}{2}\left\lbrack \sum_{i}^{}\binom{a_{i}}{2} + \sum_{j}^{}\binom{b_{j}}{2} \right\rbrack - \left\lbrack \sum_{i}^{}\binom{a_{i}}{2}\sum_{j}^{}\binom{b_{j}}{2} \right\rbrack/\binom{N}{2}}\]
+
+其中，\(N\)是样本总数，\(n_{ij}\)是第一个聚类结果的簇 \(i\)
+与第二个聚类结果的簇 \(j\) 的交集中的样本数量。\(a_{i}\) 和 \(b_{j}\)
+分别是对应簇的样本总数。
+
+\paragraph{\texorpdfstring{
+DBSCAN密度聚类}{ DBSCAN密度聚类}}\label{dbscanux5bc6ux5ea6ux805aux7c7b}
+
+是一个基于一系列规则的\textbf{算法}。它的核心思想是根据样本分布的紧密程度来划分簇，能够识别出任意形状的簇，并有效处理噪声点。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  \(\epsilon\)-邻域
+\end{enumerate}
+
+一个数据点 \(p\) 的\(\epsilon\)-邻域是数据集中所有与 \(p\) 的距离在
+\(\epsilon\) 之内的点的集合。这是定义``局部区域''的基础。
+
+\[N_{\epsilon}(p) = \{ q \in D \mid \text{dist}(p,q) \leq \epsilon\}\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\item
+  核心点 (Core Point)
+\end{enumerate}
+
+如果一个点 \(p\) 的
+\(\epsilon\)-邻域内至少包含预设数量(\(\text{min\_samples}\))的点，则该点为一个核心点。核心点构成了簇的``密集''内部。
+
+\[\text{IsCorePoint}(p) \Leftrightarrow \left| N_{\epsilon}(p) \right| \geq \text{min\_samples}\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\item
+  直接密度可达 (Directly Density-Reachable)
+\end{enumerate}
+
+点 \(q\) 是从核心点 \(p\) 直接密度可达的，前提是 \(q\) 位于 \(p\) 的
+\(\epsilon\)-邻域内。这是簇能够增长和扩展的基本规则，一个完整的簇就是由从核心点出发、通过密度可达关系连接起来的所有点的集合。
+
+\[q\text{ is directly reachable from }p \Leftrightarrow \text{IsCorePoint}(p) \land \left( q \in N_{\epsilon}(p) \right)\]
+
+如果不属于任何簇的点最终被识别为噪声。
+
+该算法的关键优势是能够识别"噪声点"，若存在大量噪声点则支持"连续光谱"假说，若噪声点较少则表明存在明确的聚类结构。
+
+\subsubsection{\texorpdfstring{
+重心移动}{ 重心移动}}\label{ux91cdux5fc3ux79fbux52a8}
+
+\includegraphics[width=6in,height=3.95903in]{media/image6.png}
+
+\includegraphics[width=6in,height=4.70139in]{media/image7.png}
+
+\subsection{城市发展驱动因素分析}\label{ux57ceux5e02ux53d1ux5c55ux9a71ux52a8ux56e0ux7d20ux5206ux6790}
+
+\subsubsection{驱动因子体系构建}\label{ux9a71ux52a8ux56e0ux5b50ux4f53ux7cfbux6784ux5efa}
+
+-
+固定因子：地形（DEM、坡度）、位置（经纬度、海陆距离）、气候（温度、降水、日照）、制度（是否首都、国家ISO）。
+
+- 时变因子：人口（LandScan均值/总和）、经济（夜光遥感NTL）。
+
+-
+目标变量：年度扩张量（expansion），并进行异常值截断、对数变换和标准化处理。
+
+\includegraphics[width=3.30208in,height=0.5in]{media/image8.png}
+
+因变量：城市扩张指标；自变量：时间变化的驱动因子（人口）、城市固定效应（DEM、气候）、时间固定效应、随机扰动项
+
+\begin{itemize}
+\item
+  \textbf{目标}：外部因子如何影响强度/速度/模式？使用SHAP解释因果。
+\end{itemize}
+
+\begin{itemize}
+\item
+  \textbf{方法}：避免回归``奇怪''感，用XGBoost+SHAP（参考step4.7.py），目标为连续变量。添加交互（e.g.,
+  气候×人口）。时空滞后：用PySAL库添加空间权重矩阵。
+\end{itemize}
+
+\begin{itemize}
+\item
+  \textbf{输出}：SHAP图、重要性排名、报告。
+\end{itemize}
+
+\begin{itemize}
+\item
+  \textbf{代码计划}（修改step4.7为causal\_analysis.py）。
+\end{itemize}
+
+构建了包含96个变量的六维驱动因子体系：
+
+\textbf{地形因子：}平均海拔（DEM\_MEAN）、平均坡度（SLOPE\_MEAN）、地形起伏度（DEM\_std）
+
+\textbf{位置因子：}距海洋距离（ocean\_distance\_km）、距主要河流距离（RIVER\_DISTANCE\_KM\_MULTIPOINT）、经度（Longtitude）、纬度(Lantitude)
+
+\textbf{气候因子：}年平均气温（TEMP\_MEAN）、年平均降水（PRECIP\_MEAN）、年平均太阳辐射（SOLAR\_RADIATION\_MEAN）
+
+\textbf{人口因子：}2000年-2023年的人口密度和人口总量（landscan\_mean\_pixel和landscan\_sum）
+
+\textbf{经济因子：}1992年-2020年的夜间灯光强度（NTL）
+
+\textbf{政治因子：}是否为国家首都（is\_capital）、属于哪个国家（COUNTRY\_ISO）、前殖民地所属国
+
+\subsubsection{驱动模型构建与分析}\label{ux9a71ux52a8ux6a21ux578bux6784ux5efaux4e0eux5206ux6790}
+
+\paragraph{Mann-Whitney U 检验}\label{mann-whitney-u-ux68c0ux9a8c}
+
+Mann-Whitney U
+检验的主要目的是检测两个独立样本的分布是否存在显著差异。它不需要假设数据符合正态分布，因此在数据不满足正态性假设或样本量较小时，比传统的t检验更为适用。
+
+\[U = R_{1} - \frac{n_{1}\left( n_{1} + 1 \right)}{2}\]
+
+其中\(R_{1}\)为第一组的秩和，\(n_{1}\)为第一组样本量。
+
+\subsection{综合分析与验证}\label{ux7efcux5408ux5206ux6790ux4e0eux9a8cux8bc1}
+
+\subsubsection{典型城市案例剖析}\label{ux5178ux578bux57ceux5e02ux6848ux4f8bux5256ux6790}
+
+选取代表性城市，分析其发展轨迹与驱动机制
+
+\section{Results}\label{results}
+
+\subsection{\texorpdfstring{ The spatiotemporal pattern and evolution
+characteristics of African
+cities}{ The spatiotemporal pattern and evolution characteristics of African cities}}\label{the-spatiotemporal-pattern-and-evolution-characteristics-of-african-cities}
+
+\subsubsection{时空特征}\label{ux65f6ux7a7aux7279ux5f81}
+
+出一个非洲整体的直方图和折线图，
+
+\includegraphics[width=6in,height=4.59236in]{media/image9.png}
+
+Figure Changes in Impervious Surface Area and Annual Growth Rate in
+Africa, 1972,1978 and 1985-2024
+
+\includegraphics[width=5.696in,height=4.384in]{media/image10.jpeg}
+
+Figure Spatiotemporal Dynamics of Impervious Surface Expansion across
+Africa from 1985 to 2024.(a) to (e) mean impervious surface growth from
+1985 to 1994,1994-2004,2004-2014,2014-2024,1985-2024 map,and (f) plots
+the total cumulative area (in km²) of impervious surfaces from
+approximately 1985 to 2024 into five major African sub-regions.
+
+\includegraphics[width=6in,height=3.69375in]{media/image11.png}
+
+加一个各个城市点
+
+\subsubsection{\texorpdfstring{ Standard Devia-tional
+Ellipse}{ Standard Devia-tional Ellipse}}\label{standard-devia-tional-ellipse}
+
+\begin{figure}
+\centering
+\includegraphics[width=5.86829in,height=4.05208in]{media/image12.jpeg}
+\caption{Figure 4 Analysis of the expansion of impervious surface area
+in Africa. (a) Annual SDE(Standard Deviational Ellipse) (b) Trajectory
+of center of gravity migration}
+\end{figure}
+
+标准差椭圆分析显示，非洲不透水面空间分布格局发生显著变化。椭圆长半轴从24.15缩减至19.68，短半轴从17.40缩减至16.02，椭圆面积收缩26.7\%，表明不透水面空间分布趋于集中。
+
+重心西南迁移 可能反映了西非沿海城市群的快速发展。
+
+\subsection{非洲不同城市发展模式分类结果}\label{ux975eux6d32ux4e0dux540cux57ceux5e02ux53d1ux5c55ux6a21ux5f0fux5206ux7c7bux7ed3ux679c}
+
+\subsubsection{\texorpdfstring{ Temporal concentration
+result}{ Temporal concentration result}}\label{temporal-concentration-result}
+
+\begin{figure}
+\centering
+\includegraphics[width=4.86792in,height=5.79475in]{media/image13.jpeg}
+\caption{Figure 5 Temporal Concentration Index of Urban Expansion in
+Africa (Higher values indicate more concentrated expansion periods).}
+\end{figure}
+
+\subsubsection{\texorpdfstring{ LEI
+result}{ LEI result}}\label{lei-result}
+
+\includegraphics[width=4.81544in,height=5.536in]{media/image14.jpeg}\includegraphics[width=5.63542in,height=3.75694in]{media/image15.png}
+
+Africa impervious surface expansion types from 1972 to 2021
+
+比如扩张模式用这个图
+
+\includegraphics[width=6in,height=4.12917in]{media/image16.png}
+
+特例+5个亚类
+
+亚型A (35.3\% - 最大群体)
+
+特征: 中发展量 + 2010年代高峰 + 时间高度不均衡(+16\%) + 空间紧凑
+
+真实含义: "2010年代爆发型城市"
+
+发展模式: 在2010年代经历了集中的快速发展期
+
+典型特征: 可能受到某个政策、投资或事件驱动，短期内快速扩张
+
+空间形态: 发展虽然集中在特定时期，但空间布局紧凑
+
+🌊 亚型B (26.9\% - 第二大群体)
+
+特征: 中发展量 + 2010年代高峰 + 时间适度不均衡(+9\%) + 空间分散
+
+真实含义: "2010年代渐进型城市"
+
+发展模式: 2010年代为主要发展期，但相对更加渐进
+
+典型特征: 发展相对稳定，但空间上较为分散
+
+空间形态: 多点分散发展，缺乏集中规划
+
+⏰ 亚型C (9.7\% - 小群体)
+
+特征: 高发展量 + 1980年代高峰 + 时间相对均匀(-8.5\%) + 空间分散
+
+真实含义: "历史稳定发展型大城市"
+
+发展模式: 1980年代达到峰值，但整体发展相对稳定持续
+
+典型特征: 可能是传统大城市，发展历史悠久，各时期相对均衡
+
+空间形态: 规模大但空间分散，历史积淀深厚
+
+🏛️ 亚型D (13.7\% - 中等群体)
+
+特征: 高发展量 + 1980年代高峰 + 时间略不均衡(+6.6\%) + 空间紧凑
+
+真实含义: "历史紧凑型大城市"
+
+发展模式: 1980年代主要发展期，总体发展稳定
+
+典型特征: 可能是规划较好的大城市或首府城市
+
+空间形态: 规模大且空间紧凑，发展效率高
+
+📈 亚型E (14.4\% - 中等群体)
+
+特征: 低发展量 + 2010年代高峰 + 时间高度均匀(-56.6\%) + 空间适中
+
+真实含义: "稳定渐进型小城市"
+
+发展模式: 各个时期发展都很稳定，没有明显的爆发期
+
+典型特征: 可能是小城镇或县级市，发展节奏稳健
+
+空间形态: 规模虽小但发展质量高，时间连续性好
+
+\includegraphics[width=6in,height=5.49444in]{media/image17.png}
+
+\includegraphics[width=6in,height=4.33056in]{media/image18.png}
+
+\includegraphics[width=6in,height=4.52222in]{media/image19.png}
+
+\subsubsection{四个指标聚类}\label{ux56dbux4e2aux6307ux6807ux805aux7c7b}
+
+直接说聚类结果
+
+簇1、簇2、异常点分别表示什么？（底层原理揭示）
+
+非洲城市发展并非一个分散的聚类，而是非洲存在一个内部存在多样性、高度关联的主要发展模式（Primary
+Development Trajectory
+Group）。除了24个特例外，剩余的所有城市都该发展轨迹。
+
+K-Means识别出African cities可以被划分为 7
+个不同的发展子类型。层次聚类与K-Means的结果具有中等程度的相似性 (ARI =
+0.5125)，且树状图显示出清晰的合并层级，这证实了\textquotesingle 聚类\textquotesingle 之间存在模糊的、可过渡的\textquotesingle 聚类边界\textquotesingle，而非硬性边界。虽然我们用DBSCAN验证了该假说：即发展大部分城市都属于统一扩张模式。
+
+（1）初步探索: ``我们首先使用K-Means，发现了7种看似不同的发展模式。''
+
+\includegraphics[width=4.93251in,height=3.69939in]{media/image20.png}\includegraphics[width=6in,height=2.25in]{media/image21.png}
+
+（2）交叉验证:
+``接着，用层次聚类验证，发现结果并不完全一致（ARI=0.5），这暗示了\textbf{类别之间可能不是硬边界}。''
+
+\includegraphics[width=6in,height=3.2in]{media/image22.png}
+
+（3）深度证伪:
+``为了验证`光谱'假说，我们使用了DBSCAN，只发现了极少数噪声点，极少（0.14\%），绝大多数城市被归为超大类。''
+
+\includegraphics[width=4.23478in,height=3.02463in]{media/image23.png}
+
+\subsubsection{聚类的空间分布}\label{ux805aux7c7bux7684ux7a7aux95f4ux5206ux5e03}
+
+1985-1995
+
+1995-2005
+
+2005-2015
+
+2015-
+
+\includegraphics[width=3.54688in,height=3.64417in]{media/image24.png}
+
+Accra、Addis是首都；Lagos、Johannesburg是非首都。
+
+\includegraphics[width=6in,height=1.60417in]{media/image25.png}
+
+\subsubsection{五个亚型城市的差异性}\label{ux4e94ux4e2aux4e9aux578bux57ceux5e02ux7684ux5deeux5f02ux6027}
+
+\#\#\#\# 统计检验结果**
+
+- **100\%显著差异**: 所有23个驱动因子在五个亚型间都存在极显著差异
+(p\textless0.001)
+
+- **这证明了五个亚型确实代表了完全不同的城市发展驱动机制**
+
+\#\#\#\# **2️⃣ 最关键的驱动力差异** (按H统计量排序)
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0577}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1689}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1688}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3201}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{排名}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{驱动因子}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{H统计量}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{类别}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{学术意义}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+🥇 & division\_index & 7073.59 & 形态节律 & \textbf{空间形态差异最大} \\
+🥈 & peak\_year & 6757.80 & 形态节律 & \textbf{发展时期差异巨大} \\
+🥉 & gini\_coefficient & 4383.16 & 形态节律 &
+\textbf{时间不均性差异显著} \\
+4 & NTL\_2010 & 2262.98 & 夜光因子 & \textbf{发展强度差异明显} \\
+5 & NTL\_2000 & 2177.53 & 夜光因子 & \textbf{基础发展水平不同} \\
+\end{longtable}
+
+亚型特征对比** (基于分析结果)
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0901}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1399}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1044}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2285}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4371}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{亚型}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{城市数量}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{占比}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{核心特征}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{典型特点}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{A} & 3,890 & 35.3\% & 2010s爆发型 &
+最大群体，快速发展，高时间不均性 \\
+\textbf{B} & 2,968 & 26.9\% & 2010s渐进型 & 现代发展，相对平衡 \\
+\textbf{C} & 1,064 & 9.7\% & 1980s稳定大城市 &
+最小群体，早期发展，空间均匀 \\
+\textbf{D} & 1,507 & 13.7\% & 1980s紧凑大城市 & 早期发展，空间紧凑 \\
+\textbf{E} & 1,586 & 14.4\% & 稳步渐进小城市 &
+各期均衡，最低时间不均性 \\
+\end{longtable}
+
+\paragraph{特例城市分为两类（cluster
+-1、0））}\label{ux7279ux4f8bux57ceux5e02ux5206ux4e3aux4e24ux7c7bcluster--10}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2252}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3695}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1669}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2385}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+COUNTRY
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+is\_capital
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+dbscan\_cluster
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lagos & Nigeria & 0 & -1 \\
+Onitsha & Nigeria & 0 & -1 \\
+Ibadan & Nigeria & 0 & -1 \\
+Casablanca & Morocco & 0 & 0 \\
+Misrata & Libya & 0 & 0 \\
+Suhag/Asiut & Egypt & 0 & -1 \\
+Alexandria & Egypt & 0 & 0 \\
+Johannesburg & South Africa & 0 & -1 \\
+Durban & South Africa & 0 & -1 \\
+Soshanguve & South Africa & 0 & 0 \\
+Dar es Salaam & Tanzania & 0 & -1 \\
+Kumasi & Ghana & 0 & 0 \\
+Tunis & Tunisia & 1 & 0 \\
+Tripoli & Libya & 1 & -1 \\
+Algiers & Algeria & 1 & 0 \\
+Cairo & Egypt & 1 & -1 \\
+Khartoum & Sudan & 1 & -1 \\
+Luanda & Angola & 1 & -1 \\
+Harare & Zimbabwe & 1 & -1 \\
+Maputo & Mozambique & 1 & -1 \\
+Cape Town & South Africa & 1 & -1 \\
+Kampala & Uganda & 1 & 0 \\
+Addis Ababa & Ethiopia & 1 & -1 \\
+Accra & Ghana & 1 & -1 \\
+\end{longtable}
+
+cluster
+为-1这批城市代表了非洲最强大、最活跃的城市化力量。它们是因其极端庞大的``规模''而被DBSCAN算法识别为``异常点''的。新成长为cluster
+为-1的城市大部分在撒哈拉以南非洲。它们的发展高峰期中位数在2005年，说明它们的爆炸性增长是相对晚的现象。
+
+cluster
+为0，集中在北非地中海沿岸，开罗周边的亚历山大、阿尔及尔、突尼斯、卡萨布兰卡等地中海沿岸的传统大城市。历史悠久：它们的发展高峰期中位数在1985年，比``当代超级都市''早了整整20年。
+
+\includegraphics[width=6in,height=6.10139in]{media/image26.png}
+
+\subparagraph{不透水面的面积差异、扩张的年份差异}\label{ux4e0dux900fux6c34ux9762ux7684ux9762ux79efux5deeux5f02ux6269ux5f20ux7684ux5e74ux4efdux5deeux5f02}
+
+\begin{quote}
+\includegraphics[width=6in,height=2.5in]{media/image27.png}
+\end{quote}
+
+\subparagraph{人口的差异}\label{ux4ebaux53e3ux7684ux5deeux5f02}
+
+\includegraphics[width=6in,height=2.5in]{media/image28.png}
+
+\subparagraph{典型城市发展对比}\label{ux5178ux578bux57ceux5e02ux53d1ux5c55ux5bf9ux6bd4}
+
+进行典型城市的发展，
+
+\subsection{驱动力分析结果}\label{ux9a71ux52a8ux529bux5206ux6790ux7ed3ux679c}
+
+异常处理2010年的异常值之后，整体的可解释性有上升非常多。
+
+训练集 R²: 0.5489
+
+测试集 R²: 0.5039
+
+但解释性还是很差，拟将不透水面数据换为GISA
+
+\includegraphics[width=5.29167in,height=6.42708in]{media/image29.png}
+
+\subsubsection{地理决定论}\label{ux5730ux7406ux51b3ux5b9aux8bba}
+
+每一个影响因子，都有一个影响因子图：\\
+\includegraphics[width=4.71875in,height=4.35417in]{media/image30.png}
+
+\includegraphics[width=6in,height=6.84444in]{media/image31.png}
+
+经纬度解释了城市亚型差异的主要部分，验证了地理位置对城市发展模式的根本性影响。这为"地理决定论"提供了定量证据，同时56.6\%的解释率说明还存在其他重要因素。
+
+亚型C对制度环境高度敏感
+
+\subsubsection{非洲大陆普通发展模式和特例城市的对比}\label{ux975eux6d32ux5927ux9646ux666eux901aux53d1ux5c55ux6a21ux5f0fux548cux7279ux4f8bux57ceux5e02ux7684ux5bf9ux6bd4}
+
+\paragraph{人口要素（显著）}\label{ux4ebaux53e3ux8981ux7d20ux663eux8457}
+
+\includegraphics[width=6.84453in,height=3.62577in]{media/image32.png}
+
+\paragraph{位置要素：河流位置（显著）、距海洋位置（显著）、经度（不显著）、纬度（不显著）}\label{ux4f4dux7f6eux8981ux7d20ux6cb3ux6d41ux4f4dux7f6eux663eux8457ux8dddux6d77ux6d0bux4f4dux7f6eux663eux8457ux7ecfux5ea6ux4e0dux663eux8457ux7eacux5ea6ux4e0dux663eux8457}
+
+\includegraphics[width=6in,height=3.18403in]{media/image33.png}
+
+\paragraph{经济要素：夜光数据（显著）}\label{ux7ecfux6d4eux8981ux7d20ux591cux5149ux6570ux636eux663eux8457}
+
+\includegraphics[width=6in,height=1.60417in]{media/image34.png}
+
+\paragraph{\texorpdfstring{
+DEM（不显著）、坡度（不显著）、地形起伏（显著）}{ DEM（不显著）、坡度（不显著）、地形起伏（显著）}}\label{demux4e0dux663eux8457ux5761ux5ea6ux4e0dux663eux8457ux5730ux5f62ux8d77ux4f0fux663eux8457}
+
+\includegraphics[width=6in,height=1.60417in]{media/image35.png}
+
+\paragraph{气象要素（不显著）}\label{ux6c14ux8c61ux8981ux7d20ux4e0dux663eux8457}
+
+\section{讨论 (Discussion)}\label{ux8ba8ux8bba-discussion}
+
+\subsection{结果与已有研究的对比}\label{ux7ed3ux679cux4e0eux5df2ux6709ux7814ux7a76ux7684ux5bf9ux6bd4}
+
+\subsection{城市达到95\%扩展的2021年}\label{ux57ceux5e02ux8fbeux523095ux6269ux5c55ux76842021ux5e74}
+
+2021的城市扩张戛然而止，为什么？
+
+\includegraphics[width=6in,height=3.0009in]{media/image36.png}
+
+\subsection{非洲城市发展模式的成因与机制探讨}\label{ux975eux6d32ux57ceux5e02ux53d1ux5c55ux6a21ux5f0fux7684ux6210ux56e0ux4e0eux673aux5236ux63a2ux8ba8}
+
+\subsubsection{政治因素}\label{ux653fux6cbbux56e0ux7d20}
+
+影响簇0和异常点。.
+
+最显著的驱动因子是政治地位（首都身份）。卡方检验结果显示p\textless0.001，异常城市中50\%（12/24）为国家首都，所有首都中22.2\%（12/54）为异常城市。
+所有非首都中仅0.1\%（12/10,953）为异常城市
+
+首都成为异常城市的概率是非首都的220倍，体现了政治力量在非洲城市发展中的核心作用。
+
+\includegraphics[width=3.99694in,height=3.68746in]{media/image37.png}
+
+两张图
+
+\subsection{研究局限性与未来展望}\label{ux7814ux7a76ux5c40ux9650ux6027ux4e0eux672aux6765ux5c55ux671b}
+
+\section{结论 (Conclusion)}\label{ux7ed3ux8bba-conclusion}
+
+\subsection{主要发现总结}\label{ux4e3bux8981ux53d1ux73b0ux603bux7ed3}
+
+\subsubsection{非洲城市发展的同质化}\label{ux975eux6d32ux57ceux5e02ux53d1ux5c55ux7684ux540cux8d28ux5316}
+
+非洲城市发展的真正内在的统一性：它并非一个分散的光谱，而是一个内部存在多样性、高度关联的主要发展模式。
+这表明非洲城市在享受相似发展机遇（如全球化、技术扩散）的同时，因地方性因素（如政策、地理）走上了略有差异的发展路径，但大部分都是相同的城市发展（扩张）路径。
+
+\subsubsection{非洲顶尖城市发展的``双峰模式''和显著的``南北分异''}\label{ux975eux6d32ux9876ux5c16ux57ceux5e02ux53d1ux5c55ux7684ux53ccux5cf0ux6a21ux5f0fux548cux663eux8457ux7684ux5357ux5317ux5206ux5f02}
+
+\begin{itemize}
+\item
+  \textbf{南方的``新贵''}（Cluster
+  -1）：一群在21世纪爆炸性增长的、规模空前的\textbf{撒哈拉以南超级都市}。
+\end{itemize}
+
+\begin{itemize}
+\item
+  \textbf{北方的``旧王''}（Cluster
+  0）：一群在20世纪后期就已奠定格局、历史悠久的\textbf{地中海沿岸名城}。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{
+国家层面的政治力量是塑造非洲顶级城市的决定性因素。}{ 国家层面的政治力量是塑造非洲顶级城市的决定性因素。}}\label{ux56fdux5bb6ux5c42ux9762ux7684ux653fux6cbbux529bux91cfux662fux5851ux9020ux975eux6d32ux9876ux7ea7ux57ceux5e02ux7684ux51b3ux5b9aux6027ux56e0ux7d20}
+
+一半的``异常特例''都是首都：在24个``异常特例''城市中，一半（12个）是国家首都。政治首都是将一个城市脱离常规非洲城市发展的重要力量。
+
+首都成为``异常特例''的概率极高：在所有首都中（12+42=54个），有高达
+22.2\% (12/54) 的城市是``异常特例''。
+
+非首都几乎不可能成为``异常特例''：而在所有非首都城市中（12+10941=10953个），只有
+0.1\% (12/10953) 是``异常特例''。
+
+\subsubsection{挑战了``沿海=发达''的传统认知}\label{ux6311ux6218ux4e86ux6cbfux6d77ux53d1ux8fbeux7684ux4f20ux7edfux8ba4ux77e5}
+
+这些异常城市显著地比普通城市远离海岸线 (ocean\_distance\_km， p
+\textless{}
+0.01)。这挑战了``沿海=发达''的传统认知，非洲存在一个强大的、以内陆（是政治中心）为核心的顶级城市发展模式。
+
+\subsubsection{经济、人口、地形起伏等显著影响}\label{ux7ecfux6d4eux4ebaux53e3ux5730ux5f62ux8d77ux4f0fux7b49ux663eux8457ux5f71ux54cd}
+
+这类特例城市还是经济与人口的巨无霸（p\textless0.001）、
+
+显著地更靠近河流(中位数距离仅3公里，p\textless0.001)、
+
+这类顶级城市的发展能克服更复杂的地形起伏挑战（p\textless0.001）。
+
+\subsubsection{经度纬度气象数据无差异}\label{ux7ecfux5ea6ux7eacux5ea6ux6c14ux8c61ux6570ux636eux65e0ux5deeux5f02}
+
+经度和纬度本身并不是区分这类``天选城市''这类特例和非洲大陆普通发展模式的的显著因素。
+
+``天选城市''的出现并不依赖于特定的地理位置。它们并非仅仅因为地处非洲的某个区域（比如沿海、北非或南部）而变得特殊。相反，它们是地理上分散的。
+
+\subsection{对城市可持续发展的启示}\label{ux5bf9ux57ceux5e02ux53efux6301ux7eedux53d1ux5c55ux7684ux542fux793a}
+
+\subsubsection{标准化发展策略}\label{ux6807ux51c6ux5316ux53d1ux5c55ux7b56ux7565}
+
+非洲大陆的标准城市发展的发现为非洲城市发展政策制定提供了重要启示。99.78\%的城市遵循相似发展轨迹，意味着标准化的政策工具和发展模式具有广泛适用性。一个国家的成功经验很可能在其他国家的标准城市中得到复制。
+
+\subsubsection{异常城市的差异化管理}\label{ux5f02ux5e38ux57ceux5e02ux7684ux5deeux5f02ux5316ux7ba1ux7406}
+
+异常城市的过度集中可能带来区域发展不平衡，需要通过政策调控促进更均衡的区域发展格局。
+
+\subsection{后续研究建议}\label{ux540eux7eedux7814ux7a76ux5efaux8bae}
+
+\subsubsection{不透水面指标的局限性}\label{ux4e0dux900fux6c34ux9762ux6307ux6807ux7684ux5c40ux9650ux6027}
+
+虽然不透水面能有效反映城市扩张，但可能忽略基础设施、城市功能分区等重要城市发展维度。
+
+\subsubsection{不透水面指标的局限性}\label{ux4e0dux900fux6c34ux9762ux6307ux6807ux7684ux5c40ux9650ux6027-1}
+
+驱动因子未考虑到宗教、矿产、前殖民地属国、官方语言和民族要素。
+
+\section{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+Gong, P., X. C. Li, J. Wang, Y. Q. Bai, B. Cheng, T. Y. Hu, X. P. Liu,
+B. Xu, J. Yang, W. Zhang and Y. Y. Zhou (2020). "Annual maps of global
+artificial impervious area (GAIA) between 1985 and 2018." \ul{Remote
+Sensing of Environment} \textbf{236}: 12.
+
+\end{document}

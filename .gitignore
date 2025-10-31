@@ -1,0 +1,95 @@
+# 大文件过滤 (>50MB)
+*.csv
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+
+# 特定大文件夹
+结果/
+输出结果/
+分析结果/
+outputs/
+logs/
+
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# LaTeX 相关
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.log
+*.bbl
+*.blg
+
+# Office 文档临时文件
+~$*
+*.tmp
+
+# 图片文件 (保留小的图片，过滤大的)
+*.tif
+*.tiff
+
+# 数据文件
+*.pkl
+*.pickle
+
+# 模型文件
+保存的模型/
+*.model
+*.joblib
+
+# 特定文件夹
+.trae/
+charts/
+cluster_plots/
+table/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 备份文件
+*_备份*
+*copy*
+*Copy*

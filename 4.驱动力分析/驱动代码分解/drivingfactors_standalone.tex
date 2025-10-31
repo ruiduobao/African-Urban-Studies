@@ -1,0 +1,68 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xeCJK}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setCJKmainfont{SimSun}
+
+\title{非洲城市扩张驱动力分析\\\vspace{0.5cm}\large Analysis of Urban Expansion Drivers in Africa}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{驱动力分析}
+\label{sec:driving_forces}
+
+本章通过机器学习方法对非洲城市扩张的驱动因子进行定量分析，识别影响城市发展的关键要素，并评估不同驱动因子的相对重要性和空间分布特征。本研究基于2000-2021年期间的城市扩张数据，涵盖268,730个观测样本，为理解21世纪非洲城市化进程提供了重要依据。相比于更长时间序列的分析，本研究聚焦于新千年以来的城市发展模式，能够更好地反映现代城市化的特征和趋势。
+
+\subsection{研究方法}
+
+本研究采用XGBoost回归模型结合SHAP（SHapley Additive exPlanations）值分析方法，对非洲城市扩张驱动力进行综合评估。分析框架包括：
+
+\begin{enumerate}
+    \item \textbf{特征工程}：构建包含人口因子、区位因子、地形因子、夜光因子、时间效应和气候因子在内的18个驱动变量
+    \item \textbf{模型训练}：使用XGBoost算法建立城市扩张预测模型
+    \item \textbf{重要性评估}：结合XGBoost内置重要性、排列重要性和SHAP重要性三种方法
+    \item \textbf{空间分析}：基于SHAP值分析驱动因子的空间分布特征
+\end{enumerate}
+
+\subsection{模型性能评估}
+
+为确保分析结果的可靠性，本研究对比了三种不同的目标变量建模方案。表\ref{tab:model_performance}展示了各模型在测试集上的性能表现。
+
+\begin{table}[htbp]
+\centering
+\caption{模型性能对比}
+\label{tab:model_performance}
+\begin{tabular}{lcc}
+\toprule
+模型 & R² & RMSE \\
+\midrule
+\textbf{累积扩张量} & \textbf{0.8918} & \textbf{3701.8736} \\
+标准化扩张量 & 0.8453 & 0.4719 \\
+扩张量 & 0.8221 & 519.3976 \\
+对数扩张量 & 0.7406 & 0.9141 \\
+95\%截断扩张量 & 0.7241 & 40.0281 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+结果显示，累积扩张量模型在测试集上表现最佳，R²达到0.8918，RMSE为3701.8736。标准化扩张量模型表现次佳，R²达到0.8453，RMSE为0.4719。该模型通过按年份标准化处理，有效控制了时间趋势的影响，提高了模型的泛化能力和可解释性。考虑到标准化扩张量在不同年份间具有更好的可比性，后续的驱动力分析主要基于标准化扩张量模型的结果。
+
+\end{document}

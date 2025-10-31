@@ -1,0 +1,421 @@
+============================================================
+字体检测报告
+检测时间: 2025-08-11 18:19:01
+============================================================
+
+1. Times New Roman 字体检测结果:
+   ✓ 找到以下Times字体变体: Times New Roman
+
+2. 推荐的Serif字体替代方案:
+   1. Georgia
+   2. Book Antiqua
+   3. Century
+   4. Cambria
+   5. Garamond
+
+3. 系统中所有包含serif特征的字体:
+   - Bitstream Vera Serif
+   - Book Antiqua
+   - Bookman Old Style
+   - Bookshelf Symbol 7
+   - Century
+   - Century Gothic
+   - Century Schoolbook
+   - DejaVu Serif
+   - DejaVu Serif Display
+   - Franklin Gothic Book
+   - Georgia
+   - MS Reference Sans Serif
+   - Microsoft Sans Serif
+   - Palatino Linotype
+   - Sans Serif Collection
+   - Times New Roman
+
+4. 系统中所有可用字体列表:
+     1. Agency FB
+     2. Algerian
+     3. Arial
+     4. Arial Rounded MT Bold
+     5. Arimo
+     6. Bahnschrift
+     7. Baskerville Old Face
+     8. Bauhaus 93
+     9. Bell MT
+    10. Berlin Sans FB
+    11. Berlin Sans FB Demi
+    12. Bernard MT Condensed
+    13. Bitstream Vera Sans
+    14. Bitstream Vera Sans Mono
+    15. Bitstream Vera Serif
+    16. Blackadder ITC
+    17. Bodoni MT
+    18. Book Antiqua
+    19. Bookman Old Style
+    20. Bookshelf Symbol 7
+    21. Bradley Hand ITC
+    22. Britannic Bold
+    23. Broadway
+    24. Brush Script MT
+    25. Calibri
+    26. Californian FB
+    27. Calisto MT
+    28. Cambria
+    29. Candara
+    30. Cascadia Code
+    31. Cascadia Mono
+    32. Castellar
+    33. Centaur
+    34. Century
+    35. Century Gothic
+    36. Century Schoolbook
+    37. Chiller
+    38. Colonna MT
+    39. Comic Sans MS
+    40. Consolas
+    41. Constantia
+    42. Cont GISSymbol Forest Conservat
+    43. Cooper Black
+    44. Copperplate Gothic Bold
+    45. Copperplate Gothic Light
+    46. Corbel
+    47. Courier New
+    48. Cousine
+    49. Cousine-Symbol
+    50. Curlz MT
+    51. DejaVu Math TeX Gyre
+    52. DejaVu Sans
+    53. DejaVu Sans Display
+    54. DejaVu Sans Mono
+    55. DejaVu Serif
+    56. DejaVu Serif Display
+    57. DengXian
+    58. Dubai
+    59. ENVI Symbols
+    60. ESRI AMFM Electric
+    61. ESRI AMFM Gas
+    62. ESRI AMFM Sewer
+    63. ESRI AMFM Water
+    64. ESRI ArcPad
+    65. ESRI Arrowhead
+    66. ESRI Business
+    67. ESRI Cartography
+    68. ESRI Caves 1
+    69. ESRI Caves 2
+    70. ESRI Caves 3
+    71. ESRI Climate & Precipitation
+    72. ESRI Commodities
+    73. ESRI Conservation
+    74. ESRI Crime Analysis
+    75. ESRI Default Marker
+    76. ESRI Dimensioning
+    77. ESRI ERS Infrastructures S1
+    78. ESRI ERS Operations S1
+    79. ESRI Elements
+    80. ESRI Enviro Hazard Analysis
+    81. ESRI Enviro Hazard Incident
+    82. ESRI Enviro Hazard Sites
+    83. ESRI Environmental & Icons
+    84. ESRI Fire Incident NFPA
+    85. ESRI Geology
+    86. ESRI Geology AGSO 1
+    87. ESRI Geology USGS 95-525
+    88. ESRI Geometric Symbols
+    89. ESRI Hazardous Materials
+    90. ESRI Hydrants
+    91. ESRI IGL Font16
+    92. ESRI IGL Font20
+    93. ESRI IGL Font21
+    94. ESRI IGL Font22
+    95. ESRI IGL Font23
+    96. ESRI IGL Font24
+    97. ESRI IGL Font25
+    98. ESRI Meteorological 01
+    99. ESRI Mil2525C Modifiers
+   100. ESRI MilMod 01
+   101. ESRI MilMod 02
+   102. ESRI MilRed 01
+   103. ESRI MilSym 01
+   104. ESRI MilSym 02
+   105. ESRI MilSym 03
+   106. ESRI MilSym 04
+   107. ESRI MilSym 05
+   108. ESRI NIMA City Graphic LN
+   109. ESRI NIMA City Graphic PT
+   110. ESRI NIMA DNC LN
+   111. ESRI NIMA DNC PT
+   112. ESRI NIMA VMAP1&2 LN
+   113. ESRI NIMA VMAP1&2 PT
+   114. ESRI North
+   115. ESRI Oil, Gas, & Water
+   116. ESRI Ordnance Survey
+   117. ESRI Pipeline US 1
+   118. ESRI Public1
+   119. ESRI SDS 1.95 1
+   120. ESRI SDS 1.95 2
+   121. ESRI SDS 2.00 1
+   122. ESRI SDS 2.00 2
+   123. ESRI Shields
+   124. ESRI Surveyor
+   125. ESRI Telecom
+   126. ESRI Transportation & Civic
+   127. ESRI US Forestry 1
+   128. ESRI US Forestry 2
+   129. ESRI US MUTCD 1
+   130. ESRI US MUTCD 2
+   131. ESRI US MUTCD 3
+   132. ESRI Weather
+   133. Ebrima
+   134. Edwardian Script ITC
+   135. Elephant
+   136. Engravers MT
+   137. Eras Bold ITC
+   138. Eras Demi ITC
+   139. Eras Light ITC
+   140. Eras Medium ITC
+   141. FZShuTi
+   142. FZYaoTi
+   143. FangSong
+   144. Felix Titling
+   145. Font Awesome 5 Brands
+   146. Font Awesome 5 Free Regular
+   147. Font Awesome 5 Free Solid
+   148. FontAwesome
+   149. Footlight MT Light
+   150. Forte
+   151. Franklin Gothic Book
+   152. Franklin Gothic Demi
+   153. Franklin Gothic Demi Cond
+   154. Franklin Gothic Heavy
+   155. Franklin Gothic Medium
+   156. Franklin Gothic Medium Cond
+   157. Freestyle Script
+   158. French Script MT
+   159. Gabriola
+   160. Gadugi
+   161. Garamond
+   162. Georgia
+   163. Gigi
+   164. Gill Sans MT
+   165. Gill Sans MT Condensed
+   166. Gill Sans MT Ext Condensed Bold
+   167. Gill Sans Ultra Bold
+   168. Gill Sans Ultra Bold Condensed
+   169. Gloucester MT Extra Condensed
+   170. Goudy Old Style
+   171. Goudy Stout
+   172. Haettenschweiler
+   173. Harlow Solid Italic
+   174. Harrington
+   175. High Tower Text
+   176. HoloLens MDL2 Assets
+   177. Impact
+   178. Imprint MT Shadow
+   179. Informal Roman
+   180. Ink Free
+   181. Javanese Text
+   182. Jokerman
+   183. Juice ITC
+   184. KaiTi
+   185. Kristen ITC
+   186. Kunstler Script
+   187. Leelawadee
+   188. Leelawadee UI
+   189. LiSu
+   190. Lucida Bright
+   191. Lucida Calligraphy
+   192. Lucida Console
+   193. Lucida Fax
+   194. Lucida Handwriting
+   195. Lucida Sans
+   196. Lucida Sans Typewriter
+   197. Lucida Sans Unicode
+   198. MS Gothic
+   199. MS Outlook
+   200. MS Reference Sans Serif
+   201. MS Reference Specialty
+   202. MT Extra
+   203. MV Boli
+   204. Magneto
+   205. Maiandra GD
+   206. Malgun Gothic
+   207. Material Design Icons
+   208. Material Design Icons 5.9.55
+   209. Matura MT Script Capitals
+   210. Meteorological
+   211. Microsoft Himalaya
+   212. Microsoft JhengHei
+   213. Microsoft New Tai Lue
+   214. Microsoft PhagsPa
+   215. Microsoft Sans Serif
+   216. Microsoft Tai Le
+   217. Microsoft Uighur
+   218. Microsoft YaHei
+   219. Microsoft Yi Baiti
+   220. MingLiU-ExtB
+   221. Mistral
+   222. Modern No. 20
+   223. Mongolian Baiti
+   224. Monotype Corsiva
+   225. Myanmar Text
+   226. Niagara Engraved
+   227. Niagara Solid
+   228. Nirmala UI
+   229. OCR A Extended
+   230. Old English Text MT
+   231. Onyx
+   232. PIE AMFM Electric
+   233. PIE AMFM Gas
+   234. PIE AMFM Sewer
+   235. PIE AMFM Water
+   236. PIE ArcPad
+   237. PIE Business
+   238. PIE Cartography
+   239. PIE Caves 1
+   240. PIE Caves 2
+   241. PIE Caves 3
+   242. PIE Climate  Precipitation
+   243. PIE Commodities
+   244. PIE Conservation
+   245. PIE Crime Analysis
+   246. PIE Default Marker
+   247. PIE Dimensioning
+   248. PIE ERS Infrastructures S1
+   249. PIE ERS Operations S1
+   250. PIE Elements
+   251. PIE Enviro Hazard Analysis
+   252. PIE Enviro Hazard Incident
+   253. PIE Enviro Hazard Sites
+   254. PIE Environmental  Icons
+   255. PIE Fire Incident NFPA
+   256. PIE Geology
+   257. PIE Geology AGSO 1
+   258. PIE Geology USGS 95525
+   259. PIE Geometric Symbols
+   260. PIE Hazardous Materials
+   261. PIE Hydrants
+   262. PIE IGL Font16
+   263. PIE IGL Font20
+   264. PIE IGL Font21
+   265. PIE IGL Font22
+   266. PIE IGL Font23
+   267. PIE IGL Font24
+   268. PIE MilMod 01
+   269. PIE MilMod 02
+   270. PIE MilRed 01
+   271. PIE MilSym 01
+   272. PIE MilSym 02
+   273. PIE MilSym 03
+   274. PIE MilSym 04
+   275. PIE MilSym 05
+   276. PIE NIMA City Graphic LN
+   277. PIE NIMA City Graphic PT
+   278. PIE NIMA DNC LN
+   279. PIE NIMA DNC PT
+   280. PIE NIMA VMAP12 LN
+   281. PIE NIMA VMAP12 PT
+   282. PIE North
+   283. PIE Oil Gas  Water
+   284. PIE Ordnance Survey
+   285. PIE Pipeline US 1
+   286. PIE Public1
+   287. PIE SDS 1.95 1
+   288. PIE SDS 1.95 2
+   289. PIE SDS 2.00 1
+   290. PIE SDS 2.00 2
+   291. PIE Shields
+   292. PIE Surveyor
+   293. PIE Telecom
+   294. PIE Transportation  Civic
+   295. PIE US Forestry 1
+   296. PIE US Forestry 2
+   297. PIE US MUTCD 1
+   298. PIE US MUTCD 2
+   299. PIE US MUTCD 3
+   300. PIE Weather
+   301. PIEI Arrowhead
+   302. Palace Script MT
+   303. Palatino Linotype
+   304. Papyrus
+   305. Parchment
+   306. Perpetua
+   307. Perpetua Titling MT
+   308. Phosphor
+   309. Playbill
+   310. Poor Richard
+   311. Pristina
+   312. Rage Italic
+   313. Ravie
+   314. Rockwell
+   315. Rockwell Condensed
+   316. Rockwell Extra Bold
+   317. STCaiyun
+   318. STFangsong
+   319. STHupo
+   320. STIXGeneral
+   321. STIXNonUnicode
+   322. STIXSizeFiveSym
+   323. STIXSizeFourSym
+   324. STIXSizeOneSym
+   325. STIXSizeThreeSym
+   326. STIXSizeTwoSym
+   327. STKaiti
+   328. STLiti
+   329. STSong
+   330. STXihei
+   331. STXingkai
+   332. STXinwei
+   333. STZhongsong
+   334. Sans Serif Collection
+   335. Script MT Bold
+   336. Segoe Fluent Icons
+   337. Segoe MDL2 Assets
+   338. Segoe Print
+   339. Segoe Script
+   340. Segoe UI
+   341. Segoe UI Emoji
+   342. Segoe UI Historic
+   343. Segoe UI Symbol
+   344. Segoe UI Variable
+   345. Showcard Gothic
+   346. SimHei
+   347. SimSun
+   348. SimSun-ExtB
+   349. Sitka
+   350. Snap ITC
+   351. Stencil
+   352. Sylfaen
+   353. Symbol
+   354. Tahoma
+   355. Tempus Sans ITC
+   356. Times New Roman
+   357. Tinos
+   358. Tinos-Symbol
+   359. Trebuchet MS
+   360. Tw Cen MT
+   361. Tw Cen MT Condensed
+   362. Tw Cen MT Condensed Extra Bold
+   363. Verdana
+   364. Viner Hand ITC
+   365. Vivaldi
+   366. Vladimir Script
+   367. Weather_std_htht
+   368. Webdings
+   369. WenQuanYi Micro Hei
+   370. Wide Latin
+   371. Wind_std_htht
+   372. Wingdings
+   373. Wingdings 2
+   374. Wingdings 3
+   375. YouYuan
+   376. Yu Gothic
+   377. cmb10
+   378. cmex10
+   379. cmmi10
+   380. cmr10
+   381. cmss10
+   382. cmsy10
+   383. cmtt10
+   384. codicon
+   385. elusiveicons
+   386. remixicon
+   387. weihd

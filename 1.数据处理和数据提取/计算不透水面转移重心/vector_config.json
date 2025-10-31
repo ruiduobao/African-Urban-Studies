@@ -1,0 +1,16 @@
+{
+  "ellipse_precision": 300,
+  "coordinate_system": "EPSG:4326",
+  "output_encoding": "utf-8",
+  "progress_interval": 5,
+  "enable_validation": true,
+  "backup_outputs": false,
+  "_comments": {
+    "ellipse_precision": "椭圆边界点数，越高越精确但处理越慢，建议100-500",
+    "coordinate_system": "坐标系，通常使用EPSG:4326 (WGS84)",
+    "output_encoding": "输出文件编码，建议使用utf-8",
+    "progress_interval": "进度显示间隔，每处理N个要素显示一次进度",
+    "enable_validation": "是否启用数据验证，建议保持true",
+    "backup_outputs": "是否备份已存在的输出文件，暂未实现"
+  }
+}

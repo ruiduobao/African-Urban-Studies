@@ -1,0 +1,33 @@
+
+诊断总结报告
+==================================================
+
+1. 后端检查: qtagg
+2. 字体缓存: 异常
+3. 有效字体文件: 4 个
+4. 缓存刷新: 失败
+5. 测试图像: 字体显示测试结果.png
+6. 修复脚本: 年份图例_Times_New_Roman模板.py
+
+字体优先级测试结果:
+------------------------------
+✓ 方法1: 设置font.family为Times New Roman: Times New Roman
+✓ 方法2: 设置font.serif并使用serif family: Times New Roman
+✓ 方法3: 设置font.sans-serif并使用sans-serif family: Times New Roman
+✓ 方法4: 强制设置所有字体类型: Times New Roman
+
+
+推荐解决方案:
+------------------------------
+1. 使用修复后的脚本: 年份图例_Times_New_Roman模板.py
+2. 如果问题仍然存在，尝试重启Python环境
+3. 检查系统中Times New Roman字体的安装状态
+4. 考虑使用替代字体（如DejaVu Serif）
+
+技术细节:
+------------------------------
+- Matplotlib版本: 3.10.3
+- Python版本: 3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]
+- 操作系统: nt
+
+诊断完成时间: 2025-08-11 18:28:51

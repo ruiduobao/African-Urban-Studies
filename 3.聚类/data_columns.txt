@@ -1,0 +1,130 @@
+所有列名:
+  1. City_ID
+  2. Total_Pixels
+  3. Imperv_Pixels_1972
+  4. Imperv_Pixels_1978
+  5. Imperv_Pixels_1985
+  6. Imperv_Pixels_1986
+  7. Imperv_Pixels_1987
+  8. Imperv_Pixels_1988
+  9. Imperv_Pixels_1989
+ 10. Imperv_Pixels_1990
+ 11. Imperv_Pixels_1991
+ 12. Imperv_Pixels_1992
+ 13. Imperv_Pixels_1993
+ 14. Imperv_Pixels_1994
+ 15. Imperv_Pixels_1995
+ 16. Imperv_Pixels_1996
+ 17. Imperv_Pixels_1997
+ 18. Imperv_Pixels_1998
+ 19. Imperv_Pixels_1999
+ 20. Imperv_Pixels_2000
+ 21. Imperv_Pixels_2001
+ 22. Imperv_Pixels_2002
+ 23. Imperv_Pixels_2003
+ 24. Imperv_Pixels_2004
+ 25. Imperv_Pixels_2005
+ 26. Imperv_Pixels_2006
+ 27. Imperv_Pixels_2007
+ 28. Imperv_Pixels_2008
+ 29. Imperv_Pixels_2009
+ 30. Imperv_Pixels_2010
+ 31. Imperv_Pixels_2011
+ 32. Imperv_Pixels_2012
+ 33. Imperv_Pixels_2013
+ 34. Imperv_Pixels_2014
+ 35. Imperv_Pixels_2015
+ 36. Imperv_Pixels_2016
+ 37. Imperv_Pixels_2017
+ 38. Imperv_Pixels_2018
+ 39. Imperv_Pixels_2019
+ 40. Imperv_Pixels_2020
+ 41. Imperv_Pixels_2021
+ 42. Imperv_Ratio_1972
+ 43. Imperv_Ratio_1978
+ 44. Imperv_Ratio_1985
+ 45. Imperv_Ratio_1986
+ 46. Imperv_Ratio_1987
+ 47. Imperv_Ratio_1988
+ 48. Imperv_Ratio_1989
+ 49. Imperv_Ratio_1990
+ 50. Imperv_Ratio_1991
+ 51. Imperv_Ratio_1992
+ 52. Imperv_Ratio_1993
+ 53. Imperv_Ratio_1994
+ 54. Imperv_Ratio_1995
+ 55. Imperv_Ratio_1996
+ 56. Imperv_Ratio_1997
+ 57. Imperv_Ratio_1998
+ 58. Imperv_Ratio_1999
+ 59. Imperv_Ratio_2000
+ 60. Imperv_Ratio_2001
+ 61. Imperv_Ratio_2002
+ 62. Imperv_Ratio_2003
+ 63. Imperv_Ratio_2004
+ 64. Imperv_Ratio_2005
+ 65. Imperv_Ratio_2006
+ 66. Imperv_Ratio_2007
+ 67. Imperv_Ratio_2008
+ 68. Imperv_Ratio_2009
+ 69. Imperv_Ratio_2010
+ 70. Imperv_Ratio_2011
+ 71. Imperv_Ratio_2012
+ 72. Imperv_Ratio_2013
+ 73. Imperv_Ratio_2014
+ 74. Imperv_Ratio_2015
+ 75. Imperv_Ratio_2016
+ 76. Imperv_Ratio_2017
+ 77. Imperv_Ratio_2018
+ 78. Imperv_Ratio_2019
+ 79. Imperv_Ratio_2020
+ 80. Imperv_Ratio_2021
+ 81. Total_Growth
+ 82. Growth_Rate
+ 83. Expansion_Intensity_1972_1978
+ 84. Expansion_Intensity_1978_1985
+ 85. Expansion_Intensity_1985_1990
+ 86. Expansion_Intensity_1990_1995
+ 87. Expansion_Intensity_1995_2000
+ 88. Expansion_Intensity_2000_2005
+ 89. Expansion_Intensity_2005_2010
+ 90. Expansion_Intensity_2010_2015
+ 91. Expansion_Intensity_2015_2020
+ 92. Avg_Expansion_Intensity
+ 93. Max_Expansion_Intensity
+ 94. Min_Expansion_Intensity
+ 95. Std_Expansion_Intensity
+ 96. Max_Intensity_Period
+ 97. Total_Expansion_Intensity_1972_2020
+ 98. Gini_Coefficient
+ 99. Total_Expansion
+100. Max_Annual_Expansion
+101. Avg_Annual_Expansion
+102. Expansion_Years
+103. Gini_Category
+104. city_index
+105. division_index
+106. urban_pattern
+107. num_patches
+108. largest_patch_ratio
+109. patch_density_per_km2
+110. impervious_ratio
+111. impervious_area_km2
+112. city_id
+113. COUNTRY_ISO
+114. COUNTRY
+115. Region
+116. lei_dominant_type
+117. lei_dominant_ratio
+118. lei_diversity
+119. lei_edge_expansion_dominant_ratio
+120. lei_infilling_dominant_ratio
+121. lei_outlying_dominant_ratio
+122. lei_periods_count
+123. lei_transitions
+124. lei_stability
+125. lei_early_dominant
+126. lei_late_dominant
+127. lei_edge_trend
+128. lei_infill_trend
+129. lei_maturity_trend

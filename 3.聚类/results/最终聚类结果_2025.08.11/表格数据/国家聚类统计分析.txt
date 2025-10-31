@@ -1,0 +1,132 @@
+=== 城市国家聚类统计分析报告 ===
+
+总城市数量: 12215
+涉及国家数量: 55
+聚类类别数量: 4
+
+按国家统计城市数量:
+COUNTRY
+South Africa                        2124
+Nigeria                             1543
+Egypt                                918
+Algeria                              650
+Democratic Republic of the Congo     624
+Tanzania                             584
+Ethiopia                             548
+Sudan                                402
+Mozambique                           352
+Ghana                                346
+C么te d'Ivoire                        317
+Uganda                               304
+Morocco                              273
+Botswana                             235
+Malawi                               211
+Burundi                              175
+Tunisia                              173
+Kenya                                171
+Benin                                165
+Cameroon                             146
+Zambia                               139
+Angola                               135
+Burkina Faso                         132
+Zimbabwe                             131
+Chad                                 125
+Mali                                 115
+Madagascar                           111
+Niger                                104
+Senegal                               96
+Togo                                  92
+Libya                                 89
+South Sudan                           72
+Somalia                               65
+Guinea                                65
+Namibia                               62
+Rwanda                                53
+Central African Republic              47
+Swaziland                             46
+Republic of the Congo                 34
+Eritrea                               28
+Liberia                               27
+Sierra Leone                          26
+Mauritania                            26
+R茅union                               23
+Lesotho                               18
+Comoros                               18
+Gabon                                 16
+Mauritius                             15
+Guinea-Bissau                         11
+Gambia                                 8
+Djibouti                               7
+Equatorial Guinea                      7
+Mayotte                                7
+S茫o Tom茅 and Pr铆ncipe                  3
+Seychelles                             1
+Name: count, dtype: int64
+
+按聚类类别统计城市数量:
+Cluster_Label
+0     3111
+1     4376
+2     3842
+10     886
+Name: count, dtype: int64
+
+国家与聚类类别的交叉统计:
+Cluster_Label                        0     1     2   10    All
+COUNTRY                                                       
+Algeria                            317   257    62   14    650
+Angola                              24    45    63    3    135
+Benin                               16    48    96    5    165
+Botswana                            54    96    40   45    235
+Burkina Faso                        15    50    60    7    132
+Burundi                             12    85    64   14    175
+Cameroon                            22    45    79    0    146
+Central African Republic            14     9    22    2     47
+Chad                                48    32    15   30    125
+Comoros                              3     5    10    0     18
+C么te d'Ivoire                      114    53   145    5    317
+Democratic Republic of the Congo   167   196   245   16    624
+Djibouti                             0     3     4    0      7
+Egypt                              319   279   264   56    918
+Equatorial Guinea                    0     2     4    1      7
+Eritrea                              4     4     5   15     28
+Ethiopia                           203   195    86   64    548
+Gabon                                1     1    13    1     16
+Gambia                               1     3     1    3      8
+Ghana                               41    81   206   18    346
+Guinea                              14    13    34    4     65
+Guinea-Bissau                        4     2     5    0     11
+Kenya                               21    71    31   48    171
+Lesotho                              1    14     3    0     18
+Liberia                              5     6    15    1     27
+Libya                               33    46     7    3     89
+Madagascar                          23    30    55    3    111
+Malawi                              12   124    73    2    211
+Mali                                43    26    40    6    115
+Mauritania                          10     6     5    5     26
+Mauritius                            0     1     7    7     15
+Mayotte                              0     3     4    0      7
+Morocco                             85   142    39    7    273
+Mozambique                          72   160    97   23    352
+Namibia                             13    28    16    5     62
+Niger                               47    36    16    5    104
+Nigeria                            291   418   804   30   1543
+Republic of the Congo                7     5    19    3     34
+Rwanda                               2    18    33    0     53
+R茅union                              5     6     9    3     23
+Senegal                             49    21    26    0     96
+Seychelles                           0     0     0    1      1
+Sierra Leone                         7     8     9    2     26
+Somalia                             35     8    15    7     65
+South Africa                       484   980   462  198   2124
+South Sudan                         14    20     4   34     72
+Sudan                              143   151    44   64    402
+Swaziland                            2    35     0    9     46
+S茫o Tom茅 and Pr铆ncipe                0     0     0    3      3
+Tanzania                           182   114   228   60    584
+Togo                                15    14    59    4     92
+Tunisia                             69    65    36    3    173
+Uganda                              10   168    97   29    304
+Zambia                              23    55    57    4    139
+Zimbabwe                            15    93     9   14    131
+All                               3111  4376  3842  886  12215
